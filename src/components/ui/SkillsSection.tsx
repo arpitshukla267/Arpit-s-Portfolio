@@ -14,12 +14,12 @@ const skills = [
     desc: 'Handles the application’s business logic, database interactions, authentication, secure storage, and smooth integration with backend APIs.',
     tags: ['Node.js', 'Express', 'MongoDB'],
   },
-  // {
-  //   id: 3,
-  //   title: 'Database',
-  //   desc: 'Designs and manages structured or unstructured data, ensuring fast queries, secure storage, and smooth integration with backend APIs.',
-  //   tags: ['MongoDB'],
-  // },
+  {
+    id: 3,
+    title: 'Software Development',
+    desc: 'Proficient in both procedural and object-oriented programming using C and C++. Developed efficient and maintainable code for various projects.',
+    tags: ['C', 'C++'],
+  }
 ];
 
 export default function SkillsSection() {
@@ -59,11 +59,11 @@ export default function SkillsSection() {
           isVisible ? 'opacity-100' : 'opacity-0 translate-y-10'
         }`}
       >
-        <div className="flex flex-col lg:flex-row justify-center items-center gap-8 lg:gap-28">
+        <div className="flex flex-col lg:flex-row justify-center items-center gap-8 lg:gap-8">
           {skills.map((skill) => (
             <div
               key={skill.id}
-              className="bg-white/10 backdrop-blur-md min-h-[18rem] flex flex-col justify-start gap-3 p-6 rounded-2xl border border-white/10 w-96 text-white relative z-20 hover:scale-105 transition-transform"
+              className="bg-white/10 backdrop-blur-md min-h-[18rem] flex flex-col justify-start gap-3 p-6 rounded-2xl border border-white/10 w-76 lg:w-96 text-white relative z-20 hover:scale-105 transition-transform"
             >
               <h2 className="text-2xl font-semibold mb-2">{`0${skill.id} ${skill.title}`}</h2>
               <p className="text-gray-300 text-md mb-4">{skill.desc}</p>

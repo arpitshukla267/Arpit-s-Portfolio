@@ -107,7 +107,7 @@ const Hero: React.FC = () => {
 
           {/* Description */}
           <p 
-            className={`lg:text-2xl text-base text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed poppins-semibold transition-all duration-1000 delay-300 ${
+            className={`lg:text-2xl text-base text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed poppins-extralight-italic transition-all duration-1000 delay-300 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >

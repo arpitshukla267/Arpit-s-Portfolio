@@ -1,14 +1,15 @@
 import { Project } from '../types';
 import hero5 from '../assets/hero5.jpeg';
+import dashboard from '../assets/arpit-dashboard.png';
 
 export const projects: Project[] = [
   {
     id: 1,
     title: "Arpit's Dashboard",
     description: 'My dashboard is a central place to check messages from project contact forms and easily upload, update, and organize my projects.',
-    image: 'https://sdmntprwestus2.oaiusercontent.com/files/00000000-a190-61f8-8012-8d0511a527e5/raw?se=2025-08-25T10%3A46%3A40Z&sp=r&sv=2024-08-04&sr=b&scid=763cda99-471b-5d16-89be-447323c3ac4a&skoid=60f2aa1f-3685-43ee-be37-d8c8d08d5a64&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-24T18%3A58%3A31Z&ske=2025-08-25T18%3A58%3A31Z&sks=b&skv=2024-08-04&sig=1mvYg%2BCqJoReJr62fia3etkvmSHhPB%2BbcpwNKvyMJNs%3D',
+    image: dashboard,
     category: 'web',
-    technologies: ['MongoDB', 'Express', 'React', 'NodeJs', 'Javascript', 'Tailwind CSS', 'Framer-Motion'],
+    technologies: ['MongoDB', 'Express', 'React', 'NodeJs'],
     liveUrl: 'https://arpit-s-dashboard.vercel.app/',
     githubUrl: 'https://bundelkhandchamberofcommerce.com/',
   },

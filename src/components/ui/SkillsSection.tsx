@@ -38,7 +38,7 @@ export default function SkillsSection() {
   // }, []);
 
   return (
-    <section className=" min-h-[105vh] mt-[15rem] md:mt-[20rem] lg:min-h-[155vh] bg-transparent overflow-visible">
+    <section className=" min-h-[135vh] mt-[10rem] md:mt-[20rem] lg:min-h-[155vh] bg-transparent overflow-visible">
       {/* Sticky Heading */}
       <div className="sticky top-1/2 lg:-translate-y-1/2 flex justify-center items-center z-10 text-center pointer-events-none">
         <h2
@@ -46,7 +46,7 @@ export default function SkillsSection() {
             isVisible ? 'opacity-50 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <span className="bg-gradient-to-r poppins-extrabold from-blue-400 via-purple-400 to-white bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r font-black from-blue-400 via-purple-400 to-white bg-clip-text text-transparent">
             THINGS I AM GOOD AT
           </span>
         </h2>
@@ -63,7 +63,7 @@ export default function SkillsSection() {
           {skills.map((skill) => (
             <div
               key={skill.id}
-              className="bg-white/10 backdrop-blur-md min-h-[18rem] flex flex-col justify-start gap-3 p-6 rounded-2xl border border-white/10 w-76 lg:w-96 text-white relative z-20 hover:scale-105 transition-transform"
+              className="bg-white/10 backdrop-blur-md min-h-[18rem] flex flex-col justify-start gap-3 p-6 rounded-2xl border border-white/10 w-76 lg:w-96 text-white relative z-20 hover:scale-105 duration-500 transition-transform"
             >
               <h2 className="text-2xl font-semibold mb-2">{`0${skill.id} ${skill.title}`}</h2>
               <p className="text-gray-300 text-md mb-4">{skill.desc}</p>

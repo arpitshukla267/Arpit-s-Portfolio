@@ -72,7 +72,7 @@ const Header: React.FC = () => {
             {navLinks.map((link, index) => (
              <a
                href={link.href}
-               className="relative text-gray-300 hover:text-white font-medium px-4 py-2 group"
+               className="relative text-gray-300 hover:text-white font-medium px-4 py-2 group "
              >
                {link.name}
                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-500 group-hover:w-full"></span>

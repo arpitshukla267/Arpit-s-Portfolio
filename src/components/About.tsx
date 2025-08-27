@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GraduationCap, Briefcase, Code2, Award, User, Calendar, MapPin } from 'lucide-react';
+import { GraduationCap, Briefcase, MapPin } from 'lucide-react';
 import SkillsSection from './ui/SkillsSection';
+import AnimatedParagraph from './ui/AnimatedParagraph';
 
 const About: React.FC = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -23,32 +24,9 @@ const About: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // const skills = [
-  //   { name: 'JavaScript', level: 90, color: 'from-yellow-400 to-orange-500' },
-  //   { name: 'React', level: 85, color: 'from-blue-400 to-cyan-500' },
-  //   { name: 'NextJs', level: 80, color: 'from-orange-400 to-red-500' },
-  //   { name: 'TypeScript', level: 75, color: 'from-green-400 to-teal-500' },
-  //   { name: 'Tailwind', level: 80, color: 'from-green-400 to-emerald-500' },
-  //   { name: 'HTML/CSS', level: 88, color: 'from-purple-400 to-pink-500' },
-  //   { name: 'C Programming', level: 85, color: 'from-gray-400 to-gray-600' },
-  //   { name: 'C++', level: 80, color: 'from-blue-500 to-indigo-600' },
-  // ];
-
-  const stats = [
-    { number: '50+', label: 'Projects Completed', icon: Code2 },
-    { number: '2+', label: 'Years Experience', icon: Calendar },
-    { number: '15+', label: 'Technologies', icon: Award },
-    { number: '100%', label: 'Client Satisfaction', icon: User },
-  ];
 
   return (
     <section ref={sectionRef} id="about" className="py-20 bg-black max-w-[100%] relative">
-      {/* Enhanced Background Effects */}
-      {/* <div className="absolute inset-0">
-        <div className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-20 left-20 w-80 h-80 bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-br from-white/5 to-blue-500/5 rounded-full blur-3xl animate-spin-slow"></div>
-      </div> */}
 
       {/* Floating geometric shapes */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -62,7 +40,7 @@ const About: React.FC = () => {
         {/* Hero Section with Personal Info */}
         <div className="text-center mb-20">
           <h2 
-            className={`text-5xl md:text-6xl font-bold text-white mb-6 transition-all duration-1000 ${
+            className={`text-5xl md:text-6xl font-black text-white  mb-2 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
@@ -82,7 +60,7 @@ const About: React.FC = () => {
             </span>
           </h2>
           <div 
-            className={`w-32 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-white mx-auto mb-8 transition-all duration-1000 delay-400 ${
+            className={`w-44 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-white mx-auto mb-8 transition-all duration-1000 delay-400 ${
               isVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
             }`}
           ></div>
@@ -93,14 +71,12 @@ const About: React.FC = () => {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <p className="lg:text-xl text-base text-gray-300 leading-relaxed mb-8">
-              I'm a passionate developer who loves creating innovative solutions and turning complex problems 
-              into simple, elegant designs. With expertise in both web development and systems programming, 
-              I bring a unique perspective to every project.
+            <p className='my-20'>
+              <AnimatedParagraph text="I’m passionate about building modern web applications, exploring new technologies and contributing to the developer community. With a strong focus on clean design and performance, I love transforming ideas into scalable and impactful digital experiences." />
             </p>
-            
+
             {/* Personal Details Cards */}
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <div className="grid md:grid-cols-3 gap-6 my-12">
               <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-blue-400/50 transition-all duration-500 hover:transform hover:scale-105">
                 <MapPin className="text-blue-400 mb-3 mx-auto" size={32} />
                 <h4 className="text-white font-semibold mb-2">Location</h4>
@@ -121,31 +97,6 @@ const About: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Stats Section */}
-        {/* <div 
-          className={`mb-20 transition-all duration-1000 delay-800 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-        >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map((stat, index) => (
-              <div 
-                key={stat.label}
-                className={`text-center group transition-all duration-1000 ${
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                }`}
-                style={{ transitionDelay: `${1000 + index * 150}ms` }}
-              >
-                <div className="bg-black/30 backdrop-blur-sm p-8 rounded-2xl border border-gray-600/30 hover:border-blue-400/50 transition-all duration-500 hover:transform hover:scale-110 group">
-                  <stat.icon className="text-blue-400 mb-4 mx-auto group-hover:text-purple-400 transition-colors duration-300" size={40} />
-                  <h3 className="text-3xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors duration-300">{stat.number}</h3>
-                  <p className="text-gray-400 text-sm group-hover:text-gray-300 transition-colors duration-300">{stat.label}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div> */}
 
         {/* Skills Section with Enhanced Design */}
         <SkillsSection />

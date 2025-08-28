@@ -40,7 +40,7 @@ const About: React.FC = () => {
         {/* Hero Section with Personal Info */}
         <div className="text-center mb-20">
           <h2 
-            className={`text-5xl md:text-6xl font-black text-white  mb-2 transition-all duration-1000 ${
+            className={`text-5xl md:text-6xl font-black text-white mb-2 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
@@ -60,7 +60,7 @@ const About: React.FC = () => {
             </span>
           </h2>
           <div 
-            className={`w-44 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-white mx-auto mb-8 transition-all duration-1000 delay-400 ${
+            className={`w-44 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-white mx-auto -mb-5 lg:mb-8 transition-all duration-1000 delay-400 ${
               isVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
             }`}
           ></div>
@@ -76,25 +76,26 @@ const About: React.FC = () => {
             </p>
 
             {/* Personal Details Cards */}
-            <div className="grid md:grid-cols-3 gap-6 my-12">
-              <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-blue-400/50 transition-all duration-500 hover:transform hover:scale-105">
-                <MapPin className="text-blue-400 mb-3 mx-auto" size={32} />
-                <h4 className="text-white font-semibold mb-2">Location</h4>
-                <p className="text-gray-400">Jhansi, Up, India</p>
+            <div className="grid grid-cols-3 gap-3 sm:gap-6 my-6 sm:my-12">
+              <div className="bg-black/50 backdrop-blur-sm p-4 sm:p-6 rounded-lg sm:rounded-xl border border-gray-600/50 hover:border-blue-400/50 transition-all duration-500 hover:transform hover:scale-105 text-center">
+                <MapPin className="text-blue-400 mb-1 sm:mb-3 mx-auto" size={20} />
+                <h4 className="text-xs sm:text-lg font-semibold mb-1 sm:mb-2 text-white">Location</h4>
+                <p className="text-[10px] sm:text-gray-400 sm:text-base">Jhansi, Up, India</p>
               </div>
-              
-              <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:scale-105">
-                <GraduationCap className="text-purple-400 mb-3 mx-auto" size={32} />
-                <h4 className="text-white font-semibold mb-2">Education</h4>
-                <p className="text-gray-400">B.Tech CSE(U.G)</p>
+            
+              <div className="bg-black/50 backdrop-blur-sm p-4 sm:p-6 rounded-lg sm:rounded-xl border border-gray-600/50 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:scale-105 text-center">
+                <GraduationCap className="text-purple-400 mb-1 sm:mb-3 mx-auto" size={20} />
+                <h4 className="text-xs sm:text-lg font-semibold mb-1 sm:mb-2 text-white">Education</h4>
+                <p className="text-[10px] sm:text-gray-400 sm:text-base">B.Tech CSE(U.G)</p>
               </div>
-              
-              <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-white/50 transition-all duration-500 hover:transform hover:scale-105">
-                <Briefcase className="text-white mb-3 mx-auto" size={32} />
-                <h4 className="text-white font-semibold mb-2">Experience</h4>
-                <p className="text-gray-400">Intern At Yelo India</p>
+            
+              <div className="bg-black/50 backdrop-blur-sm p-4 sm:p-6 rounded-lg sm:rounded-xl border border-gray-600/50 hover:border-white/50 transition-all duration-500 hover:transform hover:scale-105 text-center">
+                <Briefcase className="text-white mb-1 sm:mb-3 mx-auto" size={20} />
+                <h4 className="text-xs sm:text-lg font-semibold mb-1 sm:mb-2 text-white">Experience</h4>
+                <p className="text-[10px] sm:text-gray-400 sm:text-base">Intern At Yelo India</p>
               </div>
             </div>
+
           </div>
         </div>
 

@@ -8,7 +8,7 @@ interface VortexProps {
   children?: React.ReactNode;
   className?: string;
   containerClassName?: string;
-  particleCount?: number; // base particle count for reference screen
+  particleCount?: number; // base particle count
   rangeY?: number;
   baseHue?: number;
   baseSpeed?: number;
@@ -74,7 +74,10 @@ const Vortex: React.FC<VortexProps> = ({
     const ttl = baseTTL + rand(rangeTTL);
     const speed = baseSpeed + rand(rangeSpeed);
     const radius = baseRadius + rand(rangeRadius);
-    const hue = baseHue + rand(rangeHue);
+
+    // 🎨 Slightly warmer hues on mobile
+    const isMobile = window.innerWidth < 768;
+    const hue = baseHue + rand(rangeHue) + (isMobile ? 40 : 0);
 
     particleProps.set([x, y, 0, 0, 0, ttl, speed, radius, hue], i);
   };
@@ -116,13 +119,13 @@ const Vortex: React.FC<VortexProps> = ({
 
   const renderGlow = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
     ctx.save();
-    ctx.filter = "blur(8px) brightness(200%)";
+    ctx.filter = "blur(6px) brightness(180%)"; // 🌌 smoother glow
     ctx.globalCompositeOperation = "lighter";
     ctx.drawImage(canvas, 0, 0);
     ctx.restore();
 
     ctx.save();
-    ctx.filter = "blur(4px) brightness(200%)";
+    ctx.filter = "blur(3px) brightness(150%)";
     ctx.globalCompositeOperation = "lighter";
     ctx.drawImage(canvas, 0, 0);
     ctx.restore();
@@ -164,10 +167,25 @@ const Vortex: React.FC<VortexProps> = ({
     const ctx = canvas.getContext("2d");
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    center = [canvas.width / 3, canvas.height / 3.5];
+    // 🎯 Adjust center per device
+    if (width < 768) {
+      center = [canvas.width / 2, canvas.height / 2.8]; // closer to middle on mobile
+    } else {
+      center = [canvas.width / 3, canvas.height / 3.5]; // side-shifted on desktop
+    }
 
-    // Adjust particle count based on screen area for consistent density
-    const density = Math.floor(particleCount * (width * height) / (1920 * 980));
+    // 🌌 Responsive particle density
+    let density;
+    if (width < 640) {
+      density = Math.floor(particleCount * 1.8); // mobile: +80%
+      canvas.style.height = `${height * 1.3}px`; // +30% taller
+    } else if (width < 1200) {
+      density = Math.floor(particleCount * 1.2); // tablet: +20%
+      canvas.style.height = `${height * 1.1}px`; // +10% taller
+    } else {
+      density = Math.floor(particleCount * 0.6); // desktop: airy
+    }
+
     initParticles(canvas, density);
   };
 
@@ -192,14 +210,24 @@ const Vortex: React.FC<VortexProps> = ({
   }, []);
 
   return (
-    <div className={cn("fixed -top-1/2 lg:top-0 left-0 w-screen h-screen overflow-hidden bg-black", containerClassName)}>
+    <div
+      className={cn(
+        "fixed -top-1/2 lg:top-0 left-0 w-screen h-screen overflow-hidden bg-black",
+        containerClassName
+      )}
+    >
       <motion.canvas
         ref={canvasRef}
         className="absolute top-0 left-0 w-[100dvw] h-[100vh]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       />
-      <div className={cn("relative z-10 flex items-center justify-center", className)}>
+      <div
+        className={cn(
+          "relative z-10 flex items-center justify-center",
+          className
+        )}
+      >
         {children}
       </div>
     </div>

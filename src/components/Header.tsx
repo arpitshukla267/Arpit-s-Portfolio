@@ -44,7 +44,7 @@ const Header: React.FC = () => {
     };
   }, [isMenuOpen]);
   const navLinks = [
-    { name: 'Home', href: '#home' },
+    { name: 'Home', href: '/' },
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Contact', href: '#contact' },
@@ -55,30 +55,35 @@ const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-black/95 backdrop-blur-xl border-b border-gray-700/50 py-3'
+            ? 'bg-black backdrop-blur-xl py-3'
             : 'bg-transparent py-5'
         }`}
       >
         <div className=" container  poetsen-one-regular  mx-auto px-6 flex justify-between items-center mobile-menu-container">
           <a
-            href="#home"
+            href="/"
             className="text-2xl font-extrabold text-white hover:text-purple-400 transition-colors duration-300"
           >
             ARPIT
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex aladin-regular items-center space-x-8">
+          <nav className="hidden md:flex aladin-regular items-center space-x-0">
             {navLinks.map((link, index) => (
-             <a
-               href={link.href}
-               className="relative text-gray-300 hover:text-white font-medium px-4 py-2 group "
-             >
-               {link.name}
-               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-500 group-hover:w-full"></span>
-             </a>
+              <a
+                key={link.name}
+                href={link.href}
+                className={`
+                  relative text-gray-300 hover:text-white font-medium px-10 py-2 group
+                  ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
+                `}
+              >
+                {link.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-500 group-hover:w-full"></span>
+              </a>
             ))}
           </nav>
+
 
           {/* Mobile Menu Toggle */}
           <button

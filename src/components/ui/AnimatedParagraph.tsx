@@ -44,7 +44,7 @@ const AnimatedParagraph = ({ text }: AnimatedParagraphProps) => {
         className="relative inline"
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false, amount: 0.6 }}
+        viewport={{ once: true, amount: 0.6 }}
         transition={{ staggerChildren: staggerSpeed }}
       >
         {words.map((word, wi) => (

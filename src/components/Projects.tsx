@@ -8,7 +8,7 @@ const Projects: React.FC = () => {
     <section className="relative py-20 text-white bg-[#000000]" id="projects">
       <div className="container mx-auto max-w-5xl">
         {/* Sticky Heading */}
-        <div className="sticky top-16 px-2 z-20 bg-[#000000] py-4 lg:pt-8 lg:pb-4">
+        <div className="sticky top-10 px-2 z-20 bg-[#000000] py-4 lg:pt-8 lg:pb-4">
           <div
             className="absolute bottom-[-2rem] md:bottom-[-2rem] w-[95%] mx-auto lg:w-full h-[2rem]"
             style={{

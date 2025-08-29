@@ -68,21 +68,30 @@ const Header: React.FC = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex aladin-regular items-center space-x-0">
-            {navLinks.map((link, index) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`
-                  relative text-gray-300 hover:text-white font-medium px-10 py-2 group
-                  ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
-                `}
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-500 group-hover:w-full"></span>
-              </a>
-            ))}
-          </nav>
+{/* Desktop Navigation */}
+<nav className="hidden md:flex aladin-regular items-center space-x-0">
+  {navLinks.map((link, index) => (
+    <a
+      key={link.name}
+      href={link.href}
+      className={`
+        relative px-10 py-0 overflow-hidden font-medium group focus:outline-none focus:ring-0
+        ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
+      `}
+    >
+      {/* Normal Text (default) */}
+      <span className="block text-gray-300 transition-all duration-300 group-hover:-translate-y-16">
+        {link.name}
+      </span>
+
+      {/* Gradient Text (hidden initially, slides up on hover) */}
+      <span className="absolute left-0 top-full text-center block w-full bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:top-0">
+        {link.name}
+      </span>
+    </a>
+  ))}
+</nav>
+
 
 
           {/* Mobile Menu Toggle */}

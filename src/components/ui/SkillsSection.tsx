@@ -16,9 +16,9 @@ const skills = [
   },
   {
     id: 3,
-    title: 'DevOps & Tools',
-    desc: 'Tools and workflows that keep the web running smoothly.',
-    tags: ['Figma', 'Git/GitHub', 'Nginx basics', 'VPS', 'Postman'],
+    title: 'Programming Fundamentals',
+    desc: 'Writing efficient, low-level solutions and building a strong foundation for problem-solving through C and C++.',
+    tags: ['C Programming', 'C++'],
   }
 ];
 
@@ -31,7 +31,7 @@ export default function SkillsSection() {
       {/* Sticky Heading */}
       <div className="sticky top-1/2 lg:-translate-y-1/2 flex justify-center items-center z-10 text-center pointer-events-none">
         <h2
-          className={`text-[10vw] leading-none font-extrabold transition-all duration-1000 ${
+          className={`text-[12vw] lg:text-[10vw] leading-none font-extrabold transition-all duration-1000 ${
             isVisible ? 'opacity-80 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
@@ -65,13 +65,15 @@ export default function SkillsSection() {
         {skills.map((skill) => (
           <div
             key={skill.id}
-            className="bg-black/40 backdrop-blur-xl h-[22rem] flex flex-col justify-around gap-3 p-6 rounded-3xl border border-white/10 w-80 lg:w-96 text-white relative z-20 hover:scale-105 duration-500 transition-transform shadow-xl"
+            className="bg-black/40 backdrop-blur-xl h-[22rem] flex flex-col justify-between gap-3 p-6 rounded-3xl border border-white/10 w-80 lg:w-96 text-white relative z-20 hover:scale-105 duration-500 transition-transform shadow-xl"
           >
             <div>
               <h2 className="text-xl font-semibold poppins-bold">{`0${skill.id}`}</h2>
               <h3 className="text-2xl font-bold poppins-bold mb-2">{skill.title}</h3>
+              <div className='mt-5'>          
+                  <p className="text-gray-200 text-md mb-4">{skill.desc}</p>
+              </div>
             </div>
-            <p className="text-gray-200 text-md mb-4">{skill.desc}</p>
             <div className="flex flex-wrap gap-2">
               {skill.tags.map((tag) => (
                 <span

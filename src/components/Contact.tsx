@@ -110,7 +110,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 
-            className={`text-5xl md:text-6xl font-bold text-white mb-6 transition-all duration-1000 ${
+            className={`text-4xl md:text-6xl font-bold text-white mb-2 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
@@ -130,17 +130,17 @@ const handleSubmit = async (e: React.FormEvent) => {
             </span>
           </h2>
           <div 
-            className={`w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8 transition-all duration-1000 delay-400 ${
+            className={`w-28 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8 transition-all duration-1000 delay-400 ${
               isVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
             }`}
           ></div>
-          <p 
+          {/* <p 
             className={`text-xl text-gray-400 max-w-2xl mx-auto transition-all duration-1000 delay-600 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
             Lets discuss your next project or just say hello
-          </p>
+          </p> */}
         </div>
 
         <div className="max-w-6xl mx-auto grid md:grid-cols-5 gap-12">

@@ -125,10 +125,10 @@ const About: React.FC = () => {
                 <div className="relative flex items-center">
                   <div className="flex-1 text-right pr-8">
                     <div className="bg-black/50 backdrop-blur-sm lg:p-6 p-4 rounded-xl border border-gray-600/50 hover:border-blue-400/50 transition-all duration-500 hover:transform hover:scale-105">
-                      <h4 className="text-xl font-bold text-white mb-2">Bachelor of Technology</h4>
-                      <p className="text-blue-400 font-medium mb-2">Computer Science Engineering</p>
-                      <p className="text-gray-400 mb-1">AKTU</p>
-                      <p className="text-gray-500 text-sm">2024-2028</p>
+                      <h4 className="md:text-xl text-md font-bold text-white mb-2">Bachelor of Technology</h4>
+                      <p className="text-blue-400 font-medium md:text-md text-sm mb-2">Computer Science Engineering</p>
+                      <p className="text-gray-400 md:text-md text-sm mb-1">AKTU</p>
+                      <p className="text-gray-500 md:text-sm text-xs">2024-2028</p>
                     </div>
                   </div>
                   
@@ -145,9 +145,9 @@ const About: React.FC = () => {
                   
                   <div className="flex-1 pl-8">
                     <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:scale-105">
-                      <h4 className="text-xl font-bold text-white mb-2">Frontend Developer Intern</h4>
-                      <p className="text-purple-400 font-medium mb-2">Yelo India Pvt Ltd</p>
-                      <p className="text-gray-400 mb-2 text-sm">June 2025 - September 2025</p>
+                      <h4 className="md:text-xl text-md font-bold text-white mb-2">Frontend Developer Intern</h4>
+                      <p className="text-purple-400 font-medium md:text-md text-sm mb-2">Yelo India Pvt Ltd</p>
+                      <p className="text-gray-400 mb-2 md:text-sm text-xs">June 2025 - September 2025</p>
                       <p className="text-gray-300 hidden md:block">Developed responsive web applications using React and modern CSS frameworks.</p>
                     </div>
                   </div>
@@ -157,9 +157,9 @@ const About: React.FC = () => {
                 <div className="relative flex items-center">
                   <div className="flex-1 text-right pr-8">
                     <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-white/50 transition-all duration-500 hover:transform hover:scale-105">
-                      <h4 className="text-xl font-bold text-white mb-2">Freelance Developer</h4>
-                      <p className="text-white font-medium mb-2">Self-employed</p>
-                      <p className="text-gray-400 mb-2 text-sm">2025 - Present</p>
+                      <h4 className="md:text-xl text-md font-bold text-white mb-2">Freelance Developer</h4>
+                      <p className="text-white font-medium md:text-md text-sm mb-2">Self-employed</p>
+                      <p className="text-gray-400 mb-2 md:text-sm text-xs">2025 - Present</p>
                       <p className="text-gray-300 hidden md:block">Created custom websites and applications for small businesses and startups.</p>
                     </div>
                   </div>

@@ -43,11 +43,11 @@ const Footer: React.FC = () => {
               <div className="mb-8">
                 <a 
                   href="#home" 
-                  className="inline-block text-5xl font-black text-white hover:text-transparent hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-400 hover:bg-clip-text transition-all duration-500 tracking-wider mb-6"
+                  className="inline-block text-3xl md:text-5xl font-black text-white hover:text-transparent hover:bg-gradient-to-r hover:from-blue-400 hover:to-purple-400 hover:bg-clip-text transition-all duration-500 tracking-wider mb-2"
                 >
                   ARPIT
                 </a>
-                <div className="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mb-6"></div>
+                <div className="w-12 md:w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mb-6"></div>
               </div>
               
               <p className="text-gray-300 text-lg leading-relaxed mb-8 max-w-md">
@@ -186,13 +186,13 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Back to Top Button */}
-            <button 
+            {/* <button 
               onClick={scrollToTop}
               className="group flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-white/20 rounded-lg text-gray-400 hover:text-white hover:bg-gradient-to-r hover:from-blue-500/30 hover:to-purple-500/30 transition-all duration-300 hover:scale-105"
             >
               <ArrowUp size={16} className="group-hover:-translate-y-1 transition-transform duration-300" />
               <span className="text-sm font-medium">Back to Top</span>
-            </button>
+            </button> */}
           </div>
         </div>
 

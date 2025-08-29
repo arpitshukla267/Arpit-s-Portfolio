@@ -58,7 +58,7 @@ const Hero: React.FC = () => {
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-8">
             <p
-              className={`text-5xl md:text-6xl font-black mb-4 transition-all duration-1000 ${
+              className={`text-3xl md:text-6xl font-black mb-4 transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{
@@ -76,7 +76,7 @@ const Hero: React.FC = () => {
 
             {/* Hello pill */}
             <div
-              className={`relative inline-flex items-center justify-center mb-6 h-[36.5px] rounded-full overflow-hidden transition-all duration-700 ${
+              className={`relative inline-flex items-center justify-center mb-6 md:h-[39.5px] h-[27px] rounded-full overflow-hidden transition-all duration-700 ${
                 isVisible
                   ? 'opacity-100 translate-y-0'
                   : 'opacity-0 translate-y-5'
@@ -84,9 +84,8 @@ const Hero: React.FC = () => {
             >
               <div className="absolute top-[50%] w-[-2px]  h-4 px-5 inset-2 z-0  backdrop:blur-md blur-sm rotate-ring opacity-40 shadow-md rounded-full"></div>
               <span
-                className="relative z-10 inline-block px-6 pt-[6px] pb-[4px] md:text-md  lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
+                className="relative z-10 inline-block md:px-6 px-5 md:pt-[8px] pt-[3px] md:pb-[10px] pb-[2px] text-sm md:text-md playfair-display-italic lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
                 style={{
-                  fontFamily: '',
                   backdropFilter: 'blur(20px)',
                   wordSpacing: '1px',
                 }}
@@ -97,7 +96,7 @@ const Hero: React.FC = () => {
 
             <div className="items-center justify-center px-4">
               <p
-                className={`text-xs backdrop-blur-md leading-5 lg:text-xl oswald-regular tracking-wider transition-all duration-700 ease-in-out transform ${
+                className={`text-sm backdrop-blur-md leading-5 lg:text-xl playfair-display  transition-all duration-700 ease-in-out transform ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{

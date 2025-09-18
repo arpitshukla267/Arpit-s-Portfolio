@@ -99,8 +99,8 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Quick Links */}
-            <div>
-              <h3 className="text-xl font-bold text-white mb-6 relative">
+            {/* <div> */}
+              {/* <h3 className="text-xl font-bold text-white mb-6 relative">
                 Quick Links
                 <div className="absolute -bottom-2 left-0 w-12 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400"></div>
               </h3>
@@ -117,7 +117,7 @@ const Footer: React.FC = () => {
                     </span>
                   </a>
                 ))}
-              </div>
+              </div> */}
 
               {/* Newsletter Signup */}
               {/* <div className="mt-8 p-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg border border-white/10">
@@ -134,7 +134,7 @@ const Footer: React.FC = () => {
                   </button>
                 </div>
               </div> */}
-            </div>
+            {/* </div> */}
           </div>
         </div>
 

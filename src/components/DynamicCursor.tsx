@@ -190,7 +190,7 @@ const DynamicCursor: React.FC = () => {
           width: `${baseSize * stretchX * clickScale * speedScale}px`,
           height: `${baseSize * stretchY * clickScale * speedScale}px`,
           backgroundColor: isHovering ? 'transparent' : 'white',
-          border: isHovering ? '3px solid white opacity-90' : isClicking ? '2px solid white' : 'none',
+          border: isHovering ? '2px solid white' : isClicking ? '2px solid white' : 'none',
           borderRadius: `${topLeftRadius}px ${topRightRadius}px ${bottomRightRadius}px ${bottomLeftRadius}px`,
           mixBlendMode: 'difference',
           transform: 'translate3d(0, 0, 0)',
@@ -209,7 +209,7 @@ const DynamicCursor: React.FC = () => {
         }}
       >
         {/* Inner glow effect */}
-        {(isHovering || isClicking) && (
+        {/* {(isHovering || isClicking) && (
           <div
             className="absolute inset-1 rounded-full"
             style={{
@@ -221,7 +221,7 @@ const DynamicCursor: React.FC = () => {
                 : 'none',
             }}
           />
-        )}
+        )} */}
         
         {/* Ripple effect on click */}
         {isClicking && (
@@ -237,7 +237,7 @@ const DynamicCursor: React.FC = () => {
       </div>
 
       {/* Outer Ring for Hover Effect */}
-      {isHovering && (
+      {/* {isHovering && (
         <div
           className="fixed pointer-events-none z-49"
           style={{
@@ -253,7 +253,7 @@ const DynamicCursor: React.FC = () => {
             zIndex: 9998,
           }}
         />
-      )}
+      )} */}
 
       {/* CSS Animations */}
       <style>{`

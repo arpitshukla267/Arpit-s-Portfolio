@@ -84,10 +84,11 @@ const Hero: React.FC = () => {
             >
               <div className="absolute top-[50%] w-[-2px]  h-4 px-5 inset-2 z-0  backdrop:blur-md blur-sm rotate-ring opacity-40 shadow-md rounded-full"></div>
               <span
-                className="relative z-10 inline-block md:px-6 px-5 md:pt-[8px] pt-[3px] md:pb-[10px] pb-[2px] text-sm md:text-md playfair-display-italic lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
+                className="relative z-10 inline-block md:px-6 px-5 md:pt-[8px] pt-[3px] md:pb-[10px] pb-[2px] text-sm md:text-md lobster-two-regular-italic lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
                 style={{
                   backdropFilter: 'blur(20px)',
                   wordSpacing: '1px',
+                  letterSpacing: '0.5px',
                 }}
               >
                 A Full Stack Developer
@@ -96,12 +97,12 @@ const Hero: React.FC = () => {
 
             <div className="items-center justify-center px-4">
               <p
-                className={`text-sm backdrop-blur-md leading-5 lg:text-xl playfair-display  transition-all duration-700 ease-in-out transform ${
+                className={`text-sm backdrop-blur-md leading-5 lg:text-xl lobster-two-regular transition-all tracking-wide duration-700 ease-in-out transform ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{
                   textShadow: "0 0 20px rgba(255, 255, 255, 0.2)",
-                  wordSpacing: "2px",
+                  wordSpacing: "3px",
                 }}
               >
                 I’m passionate about building modern web applications, exploring

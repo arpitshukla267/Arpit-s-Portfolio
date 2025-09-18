@@ -17,10 +17,13 @@ export default {
           'Arial',
           'sans-serif',
         ],
+        lobster: ['"Lobster Two"', 'cursive'],   // 👈 added
+        playfair: ['"Playfair Display"', 'serif'],
+        poppins: ['Poppins', 'sans-serif'],
+        oswald: ['Oswald', 'sans-serif'],
+        quando: ['Quando', 'serif'],
       },
-      colors: {
-        // Custom colors can be added here if needed
-      },
+      colors: {},
       animation: {
         'fade-in': 'fadeIn 1s ease-in-out',
         'fade-in-up': 'fadeInUp 0.5s ease-out',

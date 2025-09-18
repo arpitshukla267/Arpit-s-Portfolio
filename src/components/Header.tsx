@@ -59,38 +59,38 @@ const Header: React.FC = () => {
             : 'bg-transparent py-5'
         }`}
       >
-        <div className=" container  poetsen-one-regular  mx-auto px-6 flex justify-between items-center mobile-menu-container">
+        <div className=" container marcellus-regular mx-auto px-6 flex justify-between items-center mobile-menu-container">
           <a
             href="/"
-            className="text-2xl font-extrabold text-white hover:text-purple-400 transition-colors duration-300"
+            className="text-2xl marcellus-sc-regular text-white hover:text-purple-400 transition-colors duration-300"
+            style={{ letterSpacing: '2px' }}
           >
             ARPIT
           </a>
 
           {/* Desktop Navigation */}
-{/* Desktop Navigation */}
-<nav className="hidden md:flex aladin-regular items-center space-x-0">
-  {navLinks.map((link, index) => (
-    <a
-      key={link.name}
-      href={link.href}
-      className={`
-        relative px-10 py-0 overflow-hidden font-medium group focus:outline-none focus:ring-0
-        ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
-      `}
-    >
-      {/* Normal Text (default) */}
-      <span className="block text-gray-300 transition-all duration-300 group-hover:-translate-y-16">
-        {link.name}
-      </span>
-
-      {/* Gradient Text (hidden initially, slides up on hover) */}
-      <span className="absolute left-0 top-full text-center block w-full bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:top-0">
-        {link.name}
-      </span>
-    </a>
-  ))}
-</nav>
+          <nav className="hidden md:flex aladin-regular items-center space-x-0">
+            {navLinks.map((link, index) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`
+                  relative px-10 py-0 overflow-hidden font-medium group focus:outline-none focus:ring-0
+                  ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
+                `}
+              >
+                {/* Normal Text (default) */}
+                <span className="block text-gray-300 transition-all duration-300 group-hover:-translate-y-16">
+                  {link.name}
+                </span>
+          
+                {/* Gradient Text (hidden initially, slides up on hover) */}
+                <span className="absolute left-0 top-full text-center block w-full bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:top-0">
+                  {link.name}
+                </span>
+              </a>
+            ))}
+          </nav>
 
 
 

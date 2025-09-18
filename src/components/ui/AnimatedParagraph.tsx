@@ -37,7 +37,7 @@ const AnimatedParagraph = ({ text }: AnimatedParagraphProps) => {
         leading-relaxed sm:leading-relaxed md:leading-loose
         px-2 sm:px-4 md:px-6
         whitespace-pre-wrap break-keep
-        poetsen-one-regular
+        poetsen-one-regular w-full
       "
     >
       <motion.span

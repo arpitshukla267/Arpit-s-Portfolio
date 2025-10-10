@@ -59,7 +59,7 @@ const Hero: React.FC = () => {
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-8">
             <p
-              className={`text-4xl md:text-6xl font-black mb-4 transition-all duration-1000 ${
+              className={`text-2xl md:text-5xl font-black mb-4 transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{
@@ -71,7 +71,7 @@ const Hero: React.FC = () => {
                 textShadow: "0 0 30px rgba(168, 85, 247, 0.3)",
               }}
             >
-              <AnimatedText text="Arpit" />
+              ARPIT
             </p>
 
 
@@ -98,7 +98,7 @@ const Hero: React.FC = () => {
 
             <div className="items-center justify-center px-4">
               <p
-                className={`text-sm backdrop-blur-md leading-5 lg:text-xl marcellus transition-all tracking-wide duration-700 ease-in-out transform ${
+                className={`text-sm backdrop-blur-md leading-5 md:text-lg marcellus transition-all tracking-wide duration-700 ease-in-out transform ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{

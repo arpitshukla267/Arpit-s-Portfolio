@@ -1,3 +1,4 @@
+// ...existing code...
 "use client";
 import React, { useRef } from "react";
 import { useInView } from "framer-motion";
@@ -21,16 +22,13 @@ const AnimatedText = ({ text, letterClass = "arpit-letter" }: AnimatedTextProps)
         return (
           <span
             key={i}
-            className={`${letterClass} transition-all duration-700 ease-in-out inline-block text-transparent bg-clip-text ${
+            className={`${letterClass} transition-all lobster-two-bold-italic duration-700 ease-in-out inline-block ${
               isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
             }`}
             style={{
-              background:
-                "linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #a855f7 100%)",
+              color: "#ffffff",
               transitionDelay: `${i * 80}ms`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              letterSpacing: "0.05em",
+              letterSpacing: "",
             }}
           >
             {char}
@@ -42,3 +40,4 @@ const AnimatedText = ({ text, letterClass = "arpit-letter" }: AnimatedTextProps)
 };
 
 export default AnimatedText;
+// ...existing code...

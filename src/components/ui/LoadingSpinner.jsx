@@ -11,9 +11,9 @@ export default function LoadingSpinner() {
     const movements = [
       { x: -100, y: -50 },   // A
       { x: -150, y: 70 }, // R
-      { x: 60, y: 90 },   // P
-      { x: 100, y: -30 },  // I
-      { x: 200, y: 150 },  // T
+      { x: 0, y: -50 },   // P
+      { x: 100, y: 50 },  // I
+      { x: 150, y: -100 },  // T
     ];
 
     // 3 sec ke baad letters move krenge
@@ -35,7 +35,7 @@ export default function LoadingSpinner() {
       });
     }, 2000);
 
-    // 5 sec ke baad pura loader fade out ho jaye
+    // 3 sec ke baad pura loader fade out ho jaye
     const hideTimeout = setTimeout(() => {
       gsap.to(containerRef.current, {
         opacity: 0,
@@ -46,7 +46,7 @@ export default function LoadingSpinner() {
             containerRef.current.style.display = "none";
         },
       });
-    }, 5000);
+    }, 3000);
 
     return () => {
       clearTimeout(moveTimeout);

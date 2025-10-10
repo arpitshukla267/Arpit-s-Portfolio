@@ -190,7 +190,7 @@ const DynamicCursor: React.FC = () => {
           width: `${baseSize * stretchX * clickScale * speedScale}px`,
           height: `${baseSize * stretchY * clickScale * speedScale}px`,
           backgroundColor: isHovering ? 'transparent' : 'white',
-          border: isHovering ? '2px solid white' : isClicking ? '2px solid white' : 'none',
+          border: isHovering ? '1px solid white' : isClicking ? '2px solid white' : 'none',
           borderRadius: `${topLeftRadius}px ${topRightRadius}px ${bottomRightRadius}px ${bottomLeftRadius}px`,
           mixBlendMode: 'difference',
           transform: 'translate3d(0, 0, 0)',

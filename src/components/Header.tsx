@@ -55,7 +55,7 @@ const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-black backdrop-blur-xl py-3'
+            ? 'bg-black/60 backdrop-blur-xl py-3'
             : 'bg-transparent py-5'
         }`}
       >

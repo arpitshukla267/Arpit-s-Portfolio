@@ -62,14 +62,14 @@ const Header: React.FC = () => {
         <div className=" container marcellus-regular mx-auto px-6 flex justify-between items-center mobile-menu-container">
           <a
             href="/"
-            className="text-2xl marcellus-sc-regular text-white hover:text-purple-400 transition-colors duration-300"
+            className="text-2xl manrope-bold text-white hover:text-purple-400 transition-colors duration-300"
             style={{ letterSpacing: '2px' }}
           >
             ARPIT
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex aladin-regular items-center space-x-0">
+          <nav className="hidden md:flex marcellus-sc-regular items-center space-x-0">
             {navLinks.map((link, index) => (
               <a
                 key={link.name}

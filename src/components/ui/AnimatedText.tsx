@@ -4,32 +4,33 @@ import { useInView } from "framer-motion";
 
 interface AnimatedTextProps {
   text: string;
+  letterClass?: string;
 }
 
-const AnimatedText: React.FC<AnimatedTextProps> = ({ text }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const isInView = useInView(containerRef, {
-    once: true,
-    amount: 0.3,
-  });
+const AnimatedText = ({ text, letterClass = "arpit-letter" }: AnimatedTextProps) => {
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.3 });
 
   return (
-    <div ref={containerRef} className="inline-block leading-relaxed">
+    <div
+      ref={containerRef}
+      className="inline-block leading-relaxed font-extrabold text-6xl tracking-wide"
+    >
       {text.split("").map((char, i) => {
-        if (char === " ") {
-          return <span key={i}> </span>;
-        }
+        if (char === " ") return <span key={i}> </span>;
         return (
           <span
             key={i}
-            className={`transition-all duration-700 ease-in-out inline-block text-transparent bg-clip-text 
-              ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
+            className={`${letterClass} transition-all duration-700 ease-in-out inline-block text-transparent bg-clip-text ${
+              isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+            }`}
             style={{
-              background: "linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #a855f7 100%)",
+              background:
+                "linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #a855f7 100%)",
               transitionDelay: `${i * 80}ms`,
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
+              letterSpacing: "0.05em",
             }}
           >
             {char}

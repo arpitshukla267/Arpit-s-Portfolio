@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { ChevronDown, Mail } from "lucide-react";
 import AnimatedText from "./ui/AnimatedText";
 import Starfield from "./ui/Starfield"; // ✅ star background
+import { Vortex } from "./ui/vortex";
 
 const Hero: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -97,7 +98,7 @@ const Hero: React.FC = () => {
 
             <div className="items-center justify-center px-4">
               <p
-                className={`text-sm backdrop-blur-md leading-5 lg:text-xl lobster-two-regular transition-all tracking-wide duration-700 ease-in-out transform ${
+                className={`text-sm backdrop-blur-md leading-5 lg:text-xl marcellus transition-all tracking-wide duration-700 ease-in-out transform ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{

@@ -8,7 +8,7 @@ const Projects: React.FC = () => {
     <section className="relative py-20 text-white bg-[#000000]" id="projects">
       <div className="container mx-auto max-w-5xl">
         {/* Sticky Heading */}
-        <div className="sticky top-10 px-2 z-20 bg-[#000000] py-4 lg:pt-8 lg:pb-4">
+        <div className="sticky top-12 px-2 z-20 bg-[#000000] py-6 lg:pt-8 lg:pb-4">
           <div
             className="absolute bottom-[-2rem] md:bottom-[-2rem] w-[95%] mx-auto lg:w-full h-[2rem]"
             style={{
@@ -23,6 +23,7 @@ const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
+              style={{ fontFamily: 'Adieu-Regular, sans-serif' }}
             >
               MY WORK
             </motion.span>
@@ -33,13 +34,13 @@ const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              // style={{ fontFamily: 'Adieu-Regular, sans-serif' }}
+              style={{ fontFamily: 'Adieu-Regular, sans-serif' }}
             >
               Featured Projects
             </motion.h2>
 
             <motion.p
-              className="paragraph max-w-3xl poetsen-one-regular text-neutral-400 text-base lg:text-lg"
+              className="paragraph max-w-3xl manrope-medium text-neutral-400 text-base lg:text-lg"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

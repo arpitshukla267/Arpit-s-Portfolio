@@ -26,7 +26,7 @@ const AnimatedParagraph = ({ text }: AnimatedParagraphProps) => {
       scrollTrigger: {
         trigger: element,
         start: "top 90%",   // when paragraph enters viewport
-        end: "bottom 45%",  // till it almost leaves viewport
+        end: "bottom 50%",  // till it almost leaves viewport
         scrub: true,        // smooth scroll-based control
       },
     });
@@ -50,7 +50,7 @@ const AnimatedParagraph = ({ text }: AnimatedParagraphProps) => {
       style={{ color: "rgba(156,163,175,0.45)" }} // start as gray
     >
       {text.split(" ").map((word, wi) => (
-        <span key={wi} className="inline-flex text-sm lg:text-xl marcellus">
+        <span key={wi} className="inline-flex text-md lg:text-xl marcellus">
           {word.split("").map((char, ci) => (
             <span key={ci} className="char inline-block">
               {char}

@@ -38,7 +38,7 @@ const Starfield: React.FC = () => {
     ];
 
     // create initial particles
-    const particleCount = window.innerWidth < 768 ? 50 : 100;
+    const particleCount = window.innerWidth < 768 ? 30 : 100;
     particlesRef.current = Array.from({ length: particleCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,

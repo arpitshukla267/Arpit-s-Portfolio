@@ -113,6 +113,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             className={`text-4xl md:text-6xl font-bold text-white mb-2 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
+            style={{ fontFamily: "Adieu-regular" }}
           >
             Get In{' '}
             <span 
@@ -129,11 +130,11 @@ const handleSubmit = async (e: React.FormEvent) => {
               Touch
             </span>
           </h2>
-          <div 
-            className={`w-28 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8 transition-all duration-1000 delay-400 ${
+          {/* <div 
+            className={`w-48 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8 transition-all duration-1000 delay-400 ${
               isVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
             }`}
-          ></div>
+          ></div> */}
           {/* <p 
             className={`text-xl text-gray-400 max-w-2xl mx-auto transition-all duration-1000 delay-600 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -150,7 +151,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
             }`}
           >
-            <h3 className="text-2xl font-bold text-white mb-8">Contact Information</h3>
+            <h3 className="text-2xl font-bold marcellus-sc-regular text-white mb-8">Contact Information</h3>
             
             <div className="space-y-6">
               <div className="flex items-center group">
@@ -216,7 +217,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
             }`}
           >
-            <h3 className="text-2xl font-bold text-white mb-8">Send Message</h3>
+            <h3 className="text-2xl font-bold marcellus-sc-regular text-white mb-8">Send Message</h3>
             
             {submitStatus === 'success' && (
               <div className="mb-6 p-4 bg-green-600/20 border border-green-600/50 text-green-400 rounded-lg">

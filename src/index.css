@@ -3,9 +3,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=My+Soul&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=My+Soul&family=Manrope:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bogle&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.adieu-regular {
+  font-family: "Archivo", sans-serif;
+  font-weight: 400;
+}
+
 
 @keyframes borderMove {
   0% {
@@ -178,11 +187,11 @@
   font-style: italic;
 }
 
-.adieu-regular {
+/* .adieu-regular {
   font-family: "Adieu", sans-serif;
   font-weight: 400;
   font-style: normal;
-}
+} */
 
 .oswald-regular {
   font-family: "Oswald", sans-serif;
@@ -277,3 +286,14 @@
   font-style: normal;
 }
 
+.bbh-sans-bartle-regular {
+  font-family: "BBH Sans Bartle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.bbh-sans-bogle-regular {
+  font-family: "BBH Sans Bogle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}

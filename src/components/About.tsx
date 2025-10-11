@@ -40,9 +40,10 @@ const About: React.FC = () => {
         {/* Hero Section with Personal Info */}
         <div className="text-center mb-20">
           <h2 
-            className={`text-5xl md:text-6xl font-black text-white mb-2 transition-all duration-1000 ${
+            className={`text-5xl md:text-6xl font-bold text-white mb-2 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
+            style={{ fontFamily: "Adieu-regular" }}
           >
             About{' '}
             <span 
@@ -60,7 +61,7 @@ const About: React.FC = () => {
             </span>
           </h2>
           <div 
-            className={`w-44 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-white mx-auto -mb-5 lg:mb-8 transition-all duration-1000 delay-400 ${
+            className={`w-40 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-white mx-auto -mb-5 lg:mb-4 transition-all duration-1000 delay-400 ${
               isVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
             }`}
           ></div>
@@ -109,8 +110,12 @@ const About: React.FC = () => {
           }`}
         >
           <div className="text-center mb-12">
-            <h3 className="text-4xl font-bold text-white mt-44 lg:mt-4 mb-4">My Journey</h3>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h3 className="md:text-6xl text-2xl text-white mt-44 lg:mt-4 mb-4"
+                style={{ fontFamily: "Adieu-regular" }}
+            >
+              My Journey
+            </h3>
+            <p className="text-gray-400 max-w-2xl manrope-medium mx-auto">
               Key milestones in my development career
             </p>
           </div>
@@ -124,7 +129,7 @@ const About: React.FC = () => {
                 {/* Education */}
                 <div className="relative flex items-center">
                   <div className="flex-1 text-right pr-8">
-                    <div className="bg-black/50 backdrop-blur-sm lg:p-6 p-4 rounded-xl border border-gray-600/50 hover:border-blue-400/50 transition-all duration-500 hover:transform hover:scale-105">
+                    <div className="bg-black/50 backdrop-blur-sm md:p-6 p-3 rounded-xl border border-gray-600/50 hover:border-blue-400/50 transition-all duration-500 hover:transform hover:scale-105">
                       <h4 className="md:text-xl text-md font-bold text-white mb-2">Bachelor of Technology</h4>
                       <p className="text-blue-400 font-medium md:text-md text-sm mb-2">Computer Science Engineering</p>
                       <p className="text-gray-400 md:text-md text-sm mb-1">AKTU</p>
@@ -144,11 +149,11 @@ const About: React.FC = () => {
                   <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-400 rounded-full border-4 border-black"></div>
                   
                   <div className="flex-1 pl-8">
-                    <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:scale-105">
+                    <div className="bg-black/50 backdrop-blur-sm md:p-6 p-3 rounded-xl border border-gray-600/50 hover:border-purple-400/50 transition-all duration-500 hover:transform hover:scale-105">
                       <h4 className="md:text-xl text-md font-bold text-white mb-2">Frontend Developer Intern</h4>
                       <p className="text-purple-400 font-medium md:text-md text-sm mb-2">Yelo India Pvt Ltd</p>
                       <p className="text-gray-400 mb-2 md:text-sm text-xs">June 2025 - September 2025</p>
-                      <p className="text-gray-300 hidden md:block">Developed responsive web applications using React and modern CSS frameworks.</p>
+                      <p className="text-gray-300 hidden md:block">Developed responsive web applications using React, Next JS and modern CSS frameworks.</p>
                     </div>
                   </div>
                 </div>
@@ -156,10 +161,10 @@ const About: React.FC = () => {
                 {/* Experience 2 */}
                 <div className="relative flex items-center">
                   <div className="flex-1 text-right pr-8">
-                    <div className="bg-black/50 backdrop-blur-sm p-6 rounded-xl border border-gray-600/50 hover:border-white/50 transition-all duration-500 hover:transform hover:scale-105">
-                      <h4 className="md:text-xl text-md font-bold text-white mb-2">Freelance Developer</h4>
-                      <p className="text-white font-medium md:text-md text-sm mb-2">Self-employed</p>
-                      <p className="text-gray-400 mb-2 md:text-sm text-xs">2025 - Present</p>
+                    <div className="bg-black/50 backdrop-blur-sm md:p-6 p-3 rounded-xl border border-gray-600/50 hover:border-white/50 transition-all duration-500 hover:transform hover:scale-105">
+                      <h4 className="md:text-xl text-md font-bold text-white mb-2">Full Time Frontend Developer</h4>
+                      <p className="text-white font-medium md:text-md text-sm mb-2">Vedseem Infotech Pvt Ltd</p>
+                      <p className="text-gray-400 mb-2 md:text-sm text-xs">2025</p>
                       <p className="text-gray-300 hidden md:block">Created custom websites and applications for small businesses and startups.</p>
                     </div>
                   </div>

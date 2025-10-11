@@ -59,7 +59,7 @@ const Hero: React.FC = () => {
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-8">
             <p
-              className={`text-2xl md:text-5xl font-black mb-4 transition-all duration-1000 ${
+              className={`text-3xl md:text-5xl font-black md:mb-4 mb-1 transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{

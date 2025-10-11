@@ -9,11 +9,11 @@ export default function LoadingSpinner() {
   useEffect(() => {
     // alphabet ke fixed direction (tera diya hua data)
     const movements = [
-      { x: -100, y: -50 },   // A
+      { x: -100, y: -100 },   // A
       { x: -150, y: 70 }, // R
-      { x: 0, y: -50 },   // P
-      { x: 100, y: 50 },  // I
-      { x: 150, y: -100 },  // T
+      { x: 0, y: -80 },   // P
+      { x: 100, y: 100 },  // I
+      { x: 250, y: -100 },  // T
     ];
 
     // 3 sec ke baad letters move krenge
@@ -26,13 +26,14 @@ export default function LoadingSpinner() {
         gsap.to(el, {
           x: move.x,
           y: move.y,
-          rotation: (Math.random() - 0.5) * 90, // slight twist
+          rotation: 360 * (Math.random() > 0.5 ? 1 : -1), // full spin in random direction
           opacity: 0,
           scale: 0.6,
-          duration: 0.3,
+          duration: 0.5, // slightly longer so spin is visible
           ease: "power3.inOut",
         });
       });
+
     }, 2000);
 
     // 3 sec ke baad pura loader fade out ho jaye

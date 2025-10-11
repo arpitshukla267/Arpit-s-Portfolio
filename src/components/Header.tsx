@@ -55,17 +55,18 @@ const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-black/60 backdrop-blur-xl py-3'
+            ? 'bg-black backdrop-blur-xl py-3'
             : 'bg-transparent py-5'
         }`}
       >
         <div className=" container marcellus-regular mx-auto px-6 flex justify-between items-center mobile-menu-container">
           <a
             href="/"
-            className="text-2xl manrope-bold text-white hover:text-purple-400 transition-colors duration-300"
-            style={{ letterSpacing: '2px' }}
+            className="text-2xl marcellus-sc-regular text-white hover:text-purple-400 transition-colors duration-300"
+            style={{ letterSpacing: '1px' }}
           >
-            ARPIT
+            A
+            <span className='text-xl'>RPIT</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -137,7 +138,7 @@ const Header: React.FC = () => {
       >
         {/* Menu Header */}
         <div className="flex items-center poetsen-one-regular justify-between p-6 border-b border-gray-700/50">
-          <h2 className="text-xl font-extrabold text-white">Arpit</h2>
+          <h2 className="text-xl marcellus-sc-regular text-white">Arpit</h2>
           <button
             onClick={() => setIsMenuOpen(false)}
             className="p-2 text-gray-400 hover:text-white transition-colors duration-300"
@@ -154,7 +155,7 @@ const Header: React.FC = () => {
               <div key={link.name}>
                 <a
                   href={link.href}
-                  className={`group relative block py-4 px-4 text-gray-300 hover:text-white font-medium transition-all duration-500 rounded-lg hover:bg-gradient-to-r hover:from-blue-500/10 hover:to-purple-500/10 transform ${
+                  className={`group relative block py-4 px-4 marcellus-sc-regular text-gray-300 hover:text-white font-medium transition-all duration-500 rounded-lg hover:bg-gradient-to-r hover:from-blue-500/10 hover:to-purple-500/10 transform ${
                     isMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
                   }`}
                   style={{ 

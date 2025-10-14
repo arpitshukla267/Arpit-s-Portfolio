@@ -6,7 +6,7 @@ const skills = [
     id: 1,
     title: 'Frontend',
     desc: "Building interfaces that don’t just look good – they feel good",
-    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'],
+    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Next Js', 'Tailwind CSS', 'Typescript'],
   },
   {
     id: 2,

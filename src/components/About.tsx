@@ -110,7 +110,7 @@ const About: React.FC = () => {
           }`}
         >
           <div className="text-center mb-12">
-            <h3 className="md:text-6xl text-2xl text-white mt-44 lg:mt-4 mb-4"
+            <h3 className="md:text-6xl text-4xl text-white mt-44 lg:mt-4 mb-4"
                 style={{ fontFamily: "Adieu-regular" }}
             >
               My Journey

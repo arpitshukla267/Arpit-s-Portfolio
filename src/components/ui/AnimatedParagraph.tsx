@@ -26,7 +26,7 @@ const AnimatedParagraph = ({ text }: AnimatedParagraphProps) => {
       scrollTrigger: {
         trigger: element,
         start: "top 100%",   // when paragraph enters viewport
-        end: "bottom 50%",  // till it almost leaves viewport
+        end: "bottom 60%",  // till it almost leaves viewport
         scrub: true,        // smooth scroll-based control
       },
     });

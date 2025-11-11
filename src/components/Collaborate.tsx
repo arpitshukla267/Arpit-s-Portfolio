@@ -4,7 +4,7 @@ import { Vortex } from "./ui/vortex";
 
 export default function Collaborate() {
   return (
-    <div className="relative min-h-screen text-white overflow-hidden bg-black">
+    <div className="relative text-white overflow-hidden bg-black">
       <Vortex
         particleCount={800}
         baseHue={220} // keeps the natural blue/purple tones
@@ -12,7 +12,7 @@ export default function Collaborate() {
         className="flex flex-col items-center justify-center h-screen"
       >
         {/* Center Content */}
-        <div className="flex flex-col items-center justify-center text-center space-y-8 z-10">
+        <div className="flex flex-col items-center justify-center text-center space-y-4 md:space-y-8 z-10">
           {/* Title */}
           <div className="backdrop-blur-lg bg-white/5 border border-white/20 px-6 py-4 md:px-20 md:py-10 rounded-full shadow-[0_0_25px_rgba(255,255,255,0.15)]">
             <h1

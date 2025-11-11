@@ -21,7 +21,14 @@ export const Vortex = (props: VortexProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef(null);
   const animationFrameId = useRef<number>();
-  const particleCount = props.particleCount || 700;
+  const getParticleCount = () => {
+    const width = window.innerWidth;
+    if (width > 1600) return 600;
+    if (width > 1200) return 500;
+    if (width > 800) return 400;
+    return 250;
+  };
+  const particleCount = props.particleCount || getParticleCount();
   const particlePropCount = 9;
   const particlePropsLength = particleCount * particlePropCount;
   const rangeY = props.rangeY || 100;

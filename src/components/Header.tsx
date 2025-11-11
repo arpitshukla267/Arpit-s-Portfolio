@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Mail, Linkedin, Phone  } from 'lucide-react';
+import { Link } from "react-router-dom";
+
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -47,7 +49,7 @@ const Header: React.FC = () => {
     { name: 'Home', href: '/' },
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -75,17 +77,24 @@ const Header: React.FC = () => {
               <a
                 key={link.name}
                 href={link.href}
+                onClick={(e) => {
+                  if (link.href.startsWith("#")) {
+                    e.preventDefault();
+                    const target = document.querySelector(link.href);
+                    if (target) {
+                      target.scrollIntoView({ behavior: "smooth" });
+                      setIsMenuOpen(false); // close mobile menu too
+                    }
+                  }
+                }}
                 className={`
                   relative px-10 py-0 overflow-hidden font-medium group focus:outline-none focus:ring-0
                   ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
                 `}
               >
-                {/* Normal Text (default) */}
                 <span className="block text-gray-300 transition-all duration-300 group-hover:-translate-y-16">
                   {link.name}
                 </span>
-          
-                {/* Gradient Text (hidden initially, slides up on hover) */}
                 <span className="absolute left-0 top-full text-center block w-full bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:top-0">
                   {link.name}
                 </span>
@@ -154,26 +163,29 @@ const Header: React.FC = () => {
             {navLinks.map((link, index) => (
               <div key={link.name}>
                 <a
+                  key={link.name}
                   href={link.href}
-                  className={`group relative block py-4 px-4 marcellus-sc-regular text-gray-300 hover:text-white font-medium transition-all duration-500 rounded-lg hover:bg-gradient-to-r hover:from-blue-500/10 hover:to-purple-500/10 transform ${
-                    isMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
-                  }`}
-                  style={{ 
-                    transitionDelay: isMenuOpen ? `${200 + index * 100}ms` : '0ms'
+                  onClick={(e) => {
+                    if (link.href.startsWith("#")) {
+                      e.preventDefault();
+                      const target = document.querySelector(link.href);
+                      if (target) {
+                        target.scrollIntoView({ behavior: "smooth" });
+                        setIsMenuOpen(false); // close mobile menu too
+                      }
+                    }
                   }}
-                  onClick={() => setIsMenuOpen(false)}
+                  className={`
+                    relative px-10 py-0 overflow-hidden font-medium group focus:outline-none focus:ring-0
+                    ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
+                  `}
                 >
-                  {/* Animated background */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                  
-                  {/* Text with icon */}
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="text-lg">{link.name}</span>
-                    <div className="w-0 group-hover:w-6 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-300 rounded-full" />
-                  </div>
-                  
-                  {/* Left accent line */}
-                  <div className="absolute left-0 top-1/2 transform -translate-y-1/2 w-1 h-0 group-hover:h-8 bg-gradient-to-b from-blue-400 to-purple-400 transition-all duration-300 rounded-full" />
+                  <span className="block text-gray-300 transition-all duration-300 group-hover:-translate-y-16">
+                    {link.name}
+                  </span>
+                  <span className="absolute left-0 top-full text-center block w-full bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:top-0">
+                    {link.name}
+                  </span>
                 </a>
                 
                 {/* Horizontal line after each heading */}

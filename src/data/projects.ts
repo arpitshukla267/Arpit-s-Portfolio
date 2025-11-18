@@ -1,6 +1,7 @@
 import { Project } from '../types';
 import hero5 from '../assets/hero5.jpeg';
 import dashboard from '../assets/arpit-dashboard.png';
+import logo from '../assets/logo.png';
 
 export const projects: Project[] = [
   {
@@ -25,6 +26,17 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    title: 'KnectHotel',
+    description:
+      'A hotel management platform built for a client, featuring guest onboarding, reservation handling, service requests, hotel operations tools, and a clean modern interface optimized for both mobile and desktop.',
+    image: logo,
+    category: 'web',
+    technologies: ['NextJs', 'Javascript', 'Tailwind CSS', 'Framer-Motion'],
+    liveUrl: 'https://knect-hotel.vercel.app/',
+    githubUrl: 'https://github.com/arpitshukla267/AI-Assistant',
+  },
+  {
+    id: 4,
     title: 'Surpriselly - A Gifting App',
     description:
       'Your one stop gifting destination - surprieses delivered with love.',
@@ -36,7 +48,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/arpitshukla267/Surpriselly',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Gunno Media Productions - Portfolio',
     description:
       'A sleek portfolio website built for a media production team to showcase projects, services, and client collaborations with responsive layouts and dynamic animations.',
@@ -46,18 +58,6 @@ export const projects: Project[] = [
     technologies: ['React', 'Javascript', 'Tailwind', 'Framer-Motion'],
     liveUrl: 'https://gunno-media-production.vercel.app/',
     githubUrl: 'https://github.com/arpitshukla267/Gunno-Media-Production',
-  },
-  {
-    id: 5,
-    title: 'AI Assistant',
-    description:
-      'An AI-powered assistant dashboard featuring voice interaction, task automation, and integrated widgets for weather, notes, and reminders in a modern interface.',
-    image:
-      'https://media.istockphoto.com/id/1646708089/photo/business-chatting-a-smart-ai-using-an-artificial-intelligence-chatbot-developed-with-ai-robot.webp?a=1&b=1&s=612x612&w=0&k=20&c=tgn0kQY0xWmICNuX0GeQtawqgnNKD8MWlnSqWodMUjY=',
-    category: 'web',
-    technologies: ['JavaScript', 'HTML', 'CSS'],
-    liveUrl: ' https://arpitshukla267.github.io/AI-Assistant/',
-    githubUrl: 'https://github.com/arpitshukla267/AI-Assistant',
   },
   {
     id: 6,

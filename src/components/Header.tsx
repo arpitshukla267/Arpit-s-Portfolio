@@ -236,6 +236,13 @@ const Header: React.FC = () => {
              >
                <Phone className="w-4 h-4" />
              </a>
+             
+             <a
+               href="tel:+916393818467"
+               className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-500 hover:text-white transition-all duration-300"
+             >
+               <Phone className="w-4 h-4" />
+             </a>
            </div>
           </div>
         </div>

@@ -21,18 +21,19 @@ export default function LoadingSpinner() {
       const letters = containerRef.current?.querySelectorAll(".arpit-letter");
       if (!letters || letters.length === 0) return;
 
-      letters.forEach((el, i) => {
-        const move = movements[i] || { x: 0, y: 0 };
-        gsap.to(el, {
-          x: move.x,
-          y: move.y,
-          rotation: 360 * (Math.random() > 0.5 ? 1 : -1), // full spin in random direction
+      const allLetters = Array.from(letters);
+
+      gsap.timeline({ defaults: { ease: "power3.inOut", duration: 0.5 } })
+        .to(allLetters, {
+          x: (i) => movements[i]?.x ?? 0,
+          y: (i) => movements[i]?.y ?? 0,
+          rotation: () => 360 * (Math.random() > 0.5 ? 1 : -1),
           opacity: 0,
           scale: 0.6,
-          duration: 0.5, // slightly longer so spin is visible
-          ease: "power3.inOut",
-        });
-      });
+          stagger: 0,
+        }, 0);
+      
+      
 
     }, 2000);
 

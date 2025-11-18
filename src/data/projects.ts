@@ -59,14 +59,4 @@ export const projects: Project[] = [
     liveUrl: 'https://gunno-media-production.vercel.app/',
     githubUrl: 'https://github.com/arpitshukla267/Gunno-Media-Production',
   },
-  {
-    id: 6,
-    title: 'Bundelkhand Chambers Of Commerce',
-    description: 'Bundelkhand Chamber of Commerce is a regional business organization dedicated to promoting trade, industry, and entrepreneurship in the Bundelkhand region.',
-    image: hero5,
-    category: 'web',
-    technologies: ['Next Js', 'Javascript', 'Tailwind CSS', 'Framer-Motion'],
-    liveUrl: 'https://bundelkhandchamberofcommerce.com/',
-    githubUrl: 'https://bundelkhandchamberofcommerce.com/',
-  },
 ];

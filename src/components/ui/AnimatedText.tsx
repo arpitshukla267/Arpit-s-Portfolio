@@ -40,4 +40,3 @@ const AnimatedText = ({ text, letterClass = "arpit-letter" }: AnimatedTextProps)
 };
 
 export default AnimatedText;
-// ...existing code...

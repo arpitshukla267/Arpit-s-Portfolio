@@ -8,7 +8,7 @@ export const projects: Project[] = [
     id: 1,
     title: "Arpit's Dashboard",
     description:
-      "My dashboard is a central place to check messages from project contact forms and easily upload, update, and organize my projects.",
+      "My dashboard lets me check and reply to project inquiries, manage my work, and customize the UI and its elements.",
     image: dashboard,
     category: "web",
     technologies: ["MongoDB", "Express", "React", "NodeJs"],

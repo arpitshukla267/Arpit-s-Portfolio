@@ -43,7 +43,7 @@ const Hero: React.FC = () => {
   }, [currentText, isDeleting, currentRoleIndex, typeSpeed, roles]);
 
   return (
-    <section className="relative min-h-screen overflow-hidden flex items-center">
+    <section className="relative min-h-screen overflow-hidden flex items-center justify-center">
       {/* 🌌 Starfield Background */}
       <Starfield />
 
@@ -85,7 +85,7 @@ const Hero: React.FC = () => {
             >
               <div className="absolute top-[50%] w-[-2px]  h-4 px-5 inset-2 z-0  backdrop:blur-md blur-sm rotate-ring opacity-40 shadow-md rounded-full"></div>
               <span
-                className="relative z-10 inline-block md:px-6 px-5 md:pt-[8px] pt-[3px] md:pb-[10px] pb-[2px] text-sm md:text-md lobster-two-regular-italic lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
+                className="relative z-10 inline-block md:px-6 px-5 md:pt-[8px] pt-[4.8px] md:pb-[10px] pb-[4.6px] text-xs md:text-md manrope-bold lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
                 style={{
                   backdropFilter: 'blur(20px)',
                   wordSpacing: '1px',

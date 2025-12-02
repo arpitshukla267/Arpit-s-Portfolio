@@ -279,7 +279,11 @@ const OptimizedStarfield: React.FC = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 z-0 bg-black"
-      style={{ display: "block", touchAction: "none" }}
+      style={{
+        display: "block",
+        touchAction: "auto",
+        pointerEvents: "none", 
+      }}
     />
   );
 };

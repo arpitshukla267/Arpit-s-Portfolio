@@ -28,35 +28,7 @@ const OptimizedStarfield: React.FC = () => {
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    // Optimized resize with debouncing
-    let resizeTimeout: NodeJS.Timeout;
-    const resize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        const ratio = Math.min(window.devicePixelRatio, 2); // Cap at 2x for performance
-        canvas.width = window.innerWidth * ratio;
-        canvas.height = window.innerHeight * ratio;
-        canvas.style.width = `${window.innerWidth}px`;
-        canvas.style.height = `${window.innerHeight}px`;
-        ctx.scale(ratio, ratio);
-        initParticles();
-      }, 100);
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    // Throttled mouse tracking
-    let mouseTimeout: NodeJS.Timeout;
-    const handleMouseMove = (e: MouseEvent) => {
-      clearTimeout(mouseTimeout);
-      mouseTimeout = setTimeout(() => {
-        mouseRef.current = { x: e.clientX, y: e.clientY };
-      }, 16); // ~60fps throttle
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-
-    // Optimized color palette
+    // Colors
     const colors = [
       { r: 96, g: 165, b: 250, hex: "#60a5fa" },
       { r: 168, g: 85, b: 247, hex: "#a855f7" },
@@ -66,21 +38,22 @@ const OptimizedStarfield: React.FC = () => {
       { r: 232, g: 121, b: 249, hex: "#e879f9" },
     ];
 
-    // Adaptive particle count and size based on screen size
+    // Particle count & size
     const getParticleCount = () => {
-      const width = window.innerWidth;
-      if (width < 640) return 25;
-      if (width < 1024) return 45;
+      const w = window.innerWidth;
+      if (w < 640) return 25;
+      if (w < 1024) return 45;
       return 70;
     };
 
     const getParticleSize = () => {
-      const width = window.innerWidth;
-      if (width < 640) return { min: 0.5, max: 1.2 }; // Mobile: smaller
-      if (width < 1024) return { min: 0.7, max: 1.5 }; // Tablet: medium
-      return { min: 0.8, max: 1.8 }; // Desktop: original size
+      const w = window.innerWidth;
+      if (w < 640) return { min: 0.5, max: 1.2 };
+      if (w < 1024) return { min: 0.7, max: 1.5 };
+      return { min: 0.8, max: 1.8 };
     };
 
+    // Init particles ONCE ONLY
     const initParticles = () => {
       const count = getParticleCount();
       const sizeRange = getParticleSize();
@@ -103,34 +76,62 @@ const OptimizedStarfield: React.FC = () => {
       });
     };
 
-    initParticles();
+    // Resize WITHOUT resetting particles
+    let resizeTimeout: NodeJS.Timeout;
+    const resize = () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        const ratio = Math.min(window.devicePixelRatio, 2);
 
-    // Pre-create gradient cache
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+        canvas.width = window.innerWidth * ratio;
+        canvas.height = window.innerHeight * ratio;
+
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+
+        ctx.scale(ratio, ratio);
+      }, 100);
+    };
+
+    resize();
+    initParticles(); // Only once
+    window.addEventListener("resize", resize);
+
+    // Mouse movement throttled
+    let mouseTimeout: NodeJS.Timeout;
+    const handleMouseMove = (e: MouseEvent) => {
+      clearTimeout(mouseTimeout);
+      mouseTimeout = setTimeout(() => {
+        mouseRef.current = { x: e.clientX, y: e.clientY };
+      }, 16);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+
+    // Gradient cache
     const gradientCache = new Map<string, CanvasGradient>();
 
+    // Main draw loop
     const draw = () => {
       timeRef.current += 0.016;
 
-      // Smooth fade effect for trails
       ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const particles = particlesRef.current;
 
-      // Responsive connection distance
       const isMobile = window.innerWidth < 640;
       const isTablet = window.innerWidth < 1024;
       const connectionDistance = isMobile ? 100 : isTablet ? 130 : 150;
       const connectionDistanceSq = connectionDistance * connectionDistance;
 
-      // Responsive line width
       const lineWidth = isMobile ? 0.3 : 0.5;
 
-      // Draw connections with spatial partitioning optimization
       for (let i = 0; i < particles.length; i++) {
         const p1 = particles[i];
 
-        // Only check particles ahead to avoid duplicate lines
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
 
@@ -145,7 +146,6 @@ const OptimizedStarfield: React.FC = () => {
             const c1 = colors[p1.colorIndex];
             const c2 = colors[p2.colorIndex];
 
-            // Use cached gradient or create new one
             const gradKey = `${p1.x}-${p1.y}-${p2.x}-${p2.y}`;
             let grad = gradientCache.get(gradKey);
 
@@ -166,37 +166,30 @@ const OptimizedStarfield: React.FC = () => {
         }
       }
 
-      // Update and draw particles
       const mouseX = mouseRef.current.x;
       const mouseY = mouseRef.current.y;
 
-      // Responsive glow multiplier
       const glowMultiplier = isMobile ? 3 : 4;
       const shadowBlurMultiplier = isMobile ? 10 : 15;
 
       for (const p of particles) {
-        // Mouse interaction with optimized distance check
         const dx = mouseX - p.x;
         const dy = mouseY - p.y;
         const distSq = dx * dx + dy * dy;
-        const interactionDistSq = 160 * 160;
 
-        if (distSq < interactionDistSq) {
+        if (distSq < 160 * 160) {
           const dist = Math.sqrt(distSq);
           const force = (160 - dist) / 160;
           p.vx -= (dx / dist) * force * 0.025;
           p.vy -= (dy / dist) * force * 0.025;
         }
 
-        // Smooth deceleration with minimum speed to keep particles moving
         p.vx *= 0.995;
         p.vy *= 0.995;
 
-        // Add slight random drift to keep particles in motion
         p.vx += (Math.random() - 0.5) * 0.01;
         p.vy += (Math.random() - 0.5) * 0.01;
 
-        // Limit max speed
         const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
         const maxSpeed = 1.5;
         if (speed > maxSpeed) {
@@ -207,20 +200,17 @@ const OptimizedStarfield: React.FC = () => {
         p.x += p.vx;
         p.y += p.vy;
 
-        // Wrap around edges with smooth transition
         if (p.x < -10) p.x = window.innerWidth + 10;
         if (p.x > window.innerWidth + 10) p.x = -10;
         if (p.y < -10) p.y = window.innerHeight + 10;
         if (p.y > window.innerHeight + 10) p.y = -10;
 
-        // Smooth pulse animation
         const pulse =
           Math.sin(timeRef.current * 60 * p.pulseSpeed + p.pulseOffset) * 0.2 +
           0.8;
         const size = p.baseSize * pulse;
         const color = colors[p.colorIndex];
 
-        // Outer glow (responsive size)
         const glowGrad = ctx.createRadialGradient(
           p.x,
           p.y,
@@ -244,12 +234,10 @@ const OptimizedStarfield: React.FC = () => {
         ctx.arc(p.x, p.y, Math.max(1, size * glowMultiplier), 0, Math.PI * 2);
         ctx.fill();
 
-        // Main particle with soft shadow (responsive)
         ctx.shadowBlur = shadowBlurMultiplier * pulse;
         ctx.shadowColor = color.hex;
         ctx.globalAlpha = p.opacity * pulse;
 
-        // Particle core gradient
         const coreGrad = ctx.createRadialGradient(
           p.x,
           p.y,
@@ -280,9 +268,8 @@ const OptimizedStarfield: React.FC = () => {
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", handleMouseMove);
-      if (animationFrameRef.current) {
+      if (animationFrameRef.current)
         cancelAnimationFrame(animationFrameRef.current);
-      }
       clearTimeout(resizeTimeout);
       clearTimeout(mouseTimeout);
     };
@@ -292,10 +279,7 @@ const OptimizedStarfield: React.FC = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 z-0 bg-black"
-      style={{
-        display: "block",
-        touchAction: "none",
-      }}
+      style={{ display: "block", touchAction: "none" }}
     />
   );
 };

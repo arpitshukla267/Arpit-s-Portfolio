@@ -1,150 +1,124 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { ChevronDown, Mail } from "lucide-react";
-import AnimatedText from "./ui/AnimatedText";
-import Starfield from "./ui/Starfield"; // ✅ star background
-import { Vortex } from "./ui/vortex";
+import { ChevronDown } from "lucide-react";
+import Starfield from "./ui/Starfield";
 
 const Hero: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typeSpeed, setTypeSpeed] = useState(150);
-
-  const roles = ["Full-Stack Developer", "Open-Source Contributor", "Tech Explorer"];
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
-  useEffect(() => {
-    const handleTyping = () => {
-      const currentRole = roles[currentRoleIndex];
-
-      if (isDeleting) {
-        setCurrentText(currentRole.substring(0, currentText.length - 1));
-        setTypeSpeed(75);
-      } else {
-        setCurrentText(currentRole.substring(0, currentText.length + 1));
-        setTypeSpeed(150);
-      }
-
-      if (!isDeleting && currentText === currentRole) {
-        setTimeout(() => setIsDeleting(true), 2000);
-      } else if (isDeleting && currentText === "") {
-        setIsDeleting(false);
-        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typeSpeed);
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentRoleIndex, typeSpeed, roles]);
-
   return (
     <section className="relative min-h-screen overflow-hidden flex items-center justify-center">
-      {/* 🌌 Starfield Background */}
       <Starfield />
 
-      {/* 🌈 Animated Glow Divs */}
-      {/* <div className="absolute inset-0 -z-0">
-        <div className="absolute top-20 left-1/4 w-72 h-72 bg-purple-500 opacity-30 rounded-full blur-3xl animate-pulse-gentle" />
-        <div className="absolute bottom-32 right-1 w-96 h-96 bg-pink-800 opacity-25 rounded-full blur-3xl animate-pulse-gentle" />
-        <div className="absolute bottom-1 left-4 w-60 h-60 bg-blue-500 opacity-20 rounded-full blur-3xl animate-pulse-gentle" />
-      </div> */}
-
-      {/* Hero Content */}
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8">
-            <p
-              className={`text-3xl md:text-5xl font-black md:mb-4 mb-1 transition-all duration-1000 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-              style={{
-                background:
-                  "linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #a855f7 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-                textShadow: "0 0 30px rgba(168, 85, 247, 0.3)",
-              }}
-            >
-              ARPIT
-            </p>
-
-
-            {/* Hello pill */}
-            <div
-              className={`relative inline-flex items-center justify-center mb-6 md:h-[39.5px] h-[27px] rounded-full overflow-hidden transition-all duration-700 ${
-                isVisible
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-0 translate-y-5'
-              }`}
-            >
-              <div className="absolute top-[50%] w-[-2px]  h-4 px-5 inset-2 z-0  backdrop:blur-md blur-sm rotate-ring opacity-40 shadow-md rounded-full"></div>
-              <span
-                className="relative z-10 inline-block md:px-6 px-5 md:pt-[10px] pt-[4.8px] md:pb-[12px] pb-[4.6px] text-xs md:text-md manrope-bold lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
-                style={{
-                  backdropFilter: 'blur(20px)',
-                  wordSpacing: '1px',
-                  letterSpacing: '0.5px',
-                }}
-              >
-                A Full Stack Developer
-              </span>
-            </div>
-
-            <div className="items-center justify-center px-4">
-              <p
-                className={`text-sm backdrop-blur-md leading-5 md:text-lg marcellus transition-all tracking-wide duration-700 ease-in-out transform ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-                style={{
-                  textShadow: "0 0 20px rgba(255, 255, 255, 0.2)",
-                  wordSpacing: "3px",
-                }}
-              >
-                I’m passionate about building modern web applications, exploring
-                new technologies, and contributing to the developer community.
-                With a strong focus on clean design and performance, I love
-                transforming ideas into scalable and impactful digital
-                experiences.
-              </p>
-            </div>
-          </div>
-
-          {/* Buttons */}
+          {/* ---------------------------------------- */}
+          {/* NAME PILL (blur allowed here) */}
+          {/* ---------------------------------------- */}
+          {/* Hello pill */}
           <div
-            className={`flex flex-col sm:flex-row items-center justify-center gap-6 transition-all duration-1000 delay-500 mt-12 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            className={`relative inline-flex items-center justify-center mb-6 md:h-[39.5px] h-[27px] rounded-full overflow-hidden transition-all duration-700 ${
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-5"
             }`}
           >
+            <div className="absolute top-[50%] w-[-2px]  h-4 px-5 inset-2 z-0  backdrop:blur-md blur-sm rotate-ring opacity-40 shadow-md rounded-full"></div>
+            <span
+              className="relative z-10 inline-block md:px-6 px-5 md:pt-[10px] pt-[4.8px] md:pb-[12px] pb-[4.6px] text-xs md:text-md montserrat-custom lg:font-semibold whitespace-nowrap rounded-full bg-neutral-900/70 text-neutral-100 overflow-hidden"
+              style={{
+                backdropFilter: "blur(20px)",
+                wordSpacing: "1px",
+                letterSpacing: "0.5px",
+              }}
+            >
+              Hello, I'm Arpit
+            </span>
+          </div>
 
+          {/* ------------------------------------------ */}
+          {/* GRADIENT HEADING (kept OUTSIDE blur items) */}
+          {/* ------------------------------------------ */}
+          <p
+            className={`text-4xl md:text-6xl font-black mb-8 leading-tight montserrat-bold transition-all duration-1000 ${
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-10"
+            }`}
+          >
+            <span
+              className="inline-block bg-clip-text py-4 text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, #ffffff 0%, #e9e9ff 40%, #dcdcff 100%)",
+              }}
+            >
+              Creating digital experiences
+            </span>
+
+            <br />
+
+            <span
+              className="inline-block bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, #60a5fa 0%, #a855f7 20%, #9333ea 40%, #c026d3 60%, #db2777 80%, #e879f9 100%)",
+              }}
+            >
+              that make an impact
+            </span>
+          </p>
+
+          {/* ---------------------------------------- */}
+          {/* PARAGRAPH (blur allowed here) */}
+          {/* ---------------------------------------- */}
+          <p
+            className={`text-sm md:text-lg mt-4 transition-all montserrat-custom max-w-2xl mx-auto duration-700 ease-in-out ${
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+            }`}
+          >
+            I'm a Full Stack Developer focused on building fast, scalable, and
+            well-crafted digital products. I care about clean architecture,
+            smooth interactions, and creating user-friendly experiences that
+            actually feel good to use.
+          </p>
+
+          {/* ---------------------------------------- */}
+          {/* BUTTONS */}
+          {/* ---------------------------------------- */}
+          <div
+            className={`flex flex-col sm:flex-row items-center justify-center gap-6 transition-all duration-1000 delay-500 mt-12 ${
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-10"
+            }`}
+          >
             <a
               href="#projects"
-              className="rounded-3xl px-5 py-2 text-sm lg:text-base adieu-regular font-bold flex items-center gap-2 border border-neutral-700 hover:border-purple-400 transition-all duration-300 box-shadow bg-gradient-to-r from-purple-400/10 to-blue-400/10 hover:from-purple-400 hover:to-blue-400 hover:text-black"
+              className="rounded-3xl px-5 py-2 text-sm lg:text-base marcellus-regular flex items-center gap-2 border border-neutral-700 hover:border-purple-400 transition-all duration-300 bg-gradient-to-r from-purple-400/10 to-blue-400/10 hover:from-purple-400 hover:to-blue-400 hover:text-black"
             >
-              View My Work 
+              View My Work
             </a>
 
             <a
               href="#contact"
-              className="rounded-3xl px-5 py-2 text-sm adieu-regular font-bold lg:text-base flex items-center gap-2 border border-neutral-700 hover:border-purple-400 transition-all duration-300 box-shadow bg-gradient-to-r from-purple-400/10 to-blue-400/10 hover:from-purple-400 hover:to-blue-400 hover:text-black"
+              className="rounded-3xl px-5 py-2 text-sm lg:text-base marcellus-regular flex items-center gap-2 border border-neutral-700 hover:border-purple-400 transition-all duration-300 bg-gradient-to-r from-purple-400/10 to-blue-400/10 hover:from-purple-400 hover:to-blue-400 hover:text-black"
             >
-              <span className="relative z-10 flex items-center space-x-2">
-                {/* <Mail size={18} /> */}
-                <span>Lets Connect</span>
-              </span>
+              Lets Connect
             </a>
           </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* SCROLL INDICATOR */}
       <div
-        className={`absolute bottom-8 left-1/2 transform -translate-x-1/2 transition-all duration-1000 delay-700 ${
+        className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-1000 delay-700 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
         }`}
       >

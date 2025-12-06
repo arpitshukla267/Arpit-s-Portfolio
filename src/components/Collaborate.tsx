@@ -9,7 +9,7 @@ export default function Collaborate() {
         particleCount={800}
         baseHue={220} // keeps the natural blue/purple tones
         backgroundColor="transparent"
-        className="flex flex-col items-center justify-center h-screen"
+        className="flex flex-col items-center justify-center h-[80vh]"
       >
         {/* Center Content */}
         <div className="flex flex-col items-center justify-center text-center space-y-4 md:space-y-8 z-10">

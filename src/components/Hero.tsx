@@ -44,7 +44,7 @@ const Hero: React.FC = () => {
           {/* GRADIENT HEADING (kept OUTSIDE blur items) */}
           {/* ------------------------------------------ */}
           <p
-            className={`text-4xl md:text-6xl font-black mb-8 leading-tight montserrat-bold transition-all duration-1000 ${
+            className={`text-3xl md:text-6xl font-black mb-8 leading-tight montserrat-bold transition-all duration-1000 ${
               isVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-10"

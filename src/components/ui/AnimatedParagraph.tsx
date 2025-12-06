@@ -45,12 +45,12 @@ const AnimatedParagraph = ({ text }: AnimatedParagraphProps) => {
         leading-relaxed sm:leading-relaxed md:leading-loose
         px-2 sm:px-4 md:px-6
         whitespace-pre-wrap break-keep
-        poetsen-one-regular w-full
+        montserrat-custom w-full
       "
       style={{ color: "rgba(156,163,175,0.45)" }} // start as gray
     >
       {text.split(" ").map((word, wi) => (
-        <span key={wi} className="inline-flex text-md lg:text-xl marcellus">
+        <span key={wi} className="inline-flex text-md lg:text-xl montserrat-custom">
           {word.split("").map((char, ci) => (
             <span key={ci} className="char inline-block">
               {char}

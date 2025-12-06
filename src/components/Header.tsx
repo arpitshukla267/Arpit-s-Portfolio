@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Mail, Linkedin, Phone  } from 'lucide-react';
-import { Link } from "react-router-dom";
-
+import { Home, User, Briefcase, Phone, Menu, X, ChevronRight } from 'lucide-react';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -18,33 +16,14 @@ const Header: React.FC = () => {
 
   // Close menu when clicking outside or on escape key
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsMenuOpen(false);
-      }
-    };
-
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (isMenuOpen && !target.closest('.mobile-menu-container')) {
-        setIsMenuOpen(false);
-      }
-    };
-
     if (isMenuOpen) {
-      document.addEventListener('keydown', handleEscape);
-      document.addEventListener('click', handleClickOutside);
-      document.body.style.overflow = 'hidden'; // Prevent background scroll
+      document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
     }
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.removeEventListener('click', handleClickOutside);
-      document.body.style.overflow = 'unset';
-    };
+    return () => { document.body.style.overflow = 'unset'; };
   }, [isMenuOpen]);
+
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '#about' },
@@ -52,23 +31,37 @@ const Header: React.FC = () => {
     { name: 'Contact', href: '/contact' },
   ];
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+        setIsMenuOpen(false);
+      }
+    } else {
+        setIsMenuOpen(false);
+    }
+  };
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-black backdrop-blur-xl py-3'
-            : 'bg-transparent py-5'
+            ? 'bg-black/80 backdrop-blur-xl py-3'
+            : 'bg-transparent py-4'
         }`}
       >
-        <div className=" container marcellus-regular mx-auto px-6 flex justify-between items-center mobile-menu-container">
+        <div className="container marcellus-regular mx-auto px-6 flex justify-between items-center">
+            {/* Logo */}
           <a
             href="/"
-            className="text-2xl marcellus-sc-regular text-white hover:text-purple-400 transition-colors duration-300"
+            className="text-xl marcellus-sc-regular text-white hover:text-purple-400 transition-colors duration-300 relative z-50"
             style={{ letterSpacing: '1px' }}
           >
             A
-            <span className='text-xl'>RPIT</span>
+            <span className='text-lg'>RPIT</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -77,16 +70,7 @@ const Header: React.FC = () => {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => {
-                  if (link.href.startsWith("#")) {
-                    e.preventDefault();
-                    const target = document.querySelector(link.href);
-                    if (target) {
-                      target.scrollIntoView({ behavior: "smooth" });
-                      setIsMenuOpen(false); // close mobile menu too
-                    }
-                  }
-                }}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className={`
                   relative px-10 py-0 overflow-hidden font-medium group focus:outline-none focus:ring-0
                   ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
@@ -102,150 +86,61 @@ const Header: React.FC = () => {
             ))}
           </nav>
 
-
-
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 aladin-regular text-white hover:text-purple-400 transition-all duration-300 hover:scale-110 relative z-50"
-            aria-label="Toggle mobile menu"
+            className="md:hidden p-2 text-white hover:text-purple-400 transition-colors duration-300 relative z-50 focus:outline-none bg-black/50 rounded-full backdrop-blur-md border border-white/10"
+            aria-label="Toggle menu"
           >
-            <div className="relative w-6 h-6">
-              <span 
-                className={`absolute top-1 left-0 w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? 'rotate-45 top-3' : ''
-                }`}
-              />
-              <span 
-                className={`absolute top-3 left-0 w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? 'opacity-0' : ''
-                }`}
-              />
-              <span 
-                className={`absolute top-5 left-0 w-6 h-0.5 bg-current transition-all duration-300 ${
-                  isMenuOpen ? '-rotate-45 top-3' : ''
-                }`}
-              />
-            </div>
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* =========================================
+          MOBILE MENU (Compact Card Slider)
+         ========================================= */}
       <div
-        className={`fixed inset-0 bg-black/80 backdrop-blur-sm z-40 md:hidden transition-all duration-500 ${
-          isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
-        }`}
-        onClick={() => setIsMenuOpen(false)}
-      />
-
-      {/* Mobile Menu */}
-      <div
-        className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-black/95 backdrop-blur-xl border-l border-gray-700/50 z-50 md:hidden transform transition-all duration-500 ease-in-out mobile-menu-container ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed top-0 left-0 w-full z-40 md:hidden flex flex-col pt-20 px-4 pb-6 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
         }`}
       >
-        {/* Menu Header */}
-        <div className="flex items-center poetsen-one-regular justify-between p-6 border-b border-gray-700/50">
-          <h2 className="text-xl marcellus-sc-regular text-white">Arpit</h2>
-          <button
-            onClick={() => setIsMenuOpen(false)}
-            className="p-2 text-gray-400 hover:text-white transition-colors duration-300"
-            aria-label="Close menu"
-          >
-            <X size={20} />
-          </button>
-        </div>
+        {/* Background Blur only for the dropdown area */}
+        <div className="absolute inset-0 bg-black/90 backdrop-blur-3xl shadow-2xl rounded-b-3xl border-b border-white/10" />
 
-        {/* Navigation Links */}
-        <nav className="p-6">
-          <div className="space-y-1">
+        <div className="relative flex flex-col space-y-3 z-50">
             {navLinks.map((link, index) => (
-              <div key={link.name}>
                 <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => {
-                    if (link.href.startsWith("#")) {
-                      e.preventDefault();
-                      const target = document.querySelector(link.href);
-                      if (target) {
-                        target.scrollIntoView({ behavior: "smooth" });
-                        setIsMenuOpen(false); // close mobile menu too
-                      }
-                    }
-                  }}
-                  className={`
-                    relative px-10 py-0 overflow-hidden font-medium group focus:outline-none focus:ring-0
-                    ${index < navLinks.length - 1 ? "border-r-2 border-white" : ""}
-                  `}
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className={`
+                        block w-full bg-white/5 border border-white/5 rounded-xl p-3 
+                        flex items-center justify-between group 
+                        transform transition-all duration-300 ease-out
+                        hover:bg-white/10 hover:border-purple-500/30 active:scale-95
+                        ${isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'}
+                    `}
+                    style={{ transitionDelay: `${index * 50}ms` }}
                 >
-                  <span className="block text-gray-300 transition-all duration-300 group-hover:-translate-y-16">
-                    {link.name}
-                  </span>
-                  <span className="absolute left-0 top-full text-center block w-full bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:top-0">
-                    {link.name}
-                  </span>
+                    <div className="flex items-center space-x-3">
+                        {/* <div className="p-2 bg-black/40 rounded-lg text-purple-400 group-hover:text-white group-hover:bg-purple-500/20 transition-colors duration-300">
+                            {link.icon}
+                        </div> */}
+                        <span className="text-sm font-bold text-gray-200 marcellus-sc-regular tracking-wide">{link.name}</span>
+                    </div>
+                    <ChevronRight size={16} className="text-gray-600 group-hover:text-purple-400 group-hover:translate-x-1 transition-all duration-300" />
                 </a>
-                
-                {/* Horizontal line after each heading */}
-                {index < navLinks.length - 1 && (
-                  <div 
-                    className={`mx-4 mt-2 h-px bg-gradient-to-r from-transparent via-gray-600/50 to-transparent transition-all duration-500 ${
-                      isMenuOpen ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
-                    }`}
-                    style={{ 
-                      transitionDelay: isMenuOpen ? `${400 + index * 100}ms` : '0ms'
-                    }}
-                  />
-                )}
-              </div>
             ))}
-          </div>
-        </nav>
-
-        {/* Menu Footer */}
-        <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-700/50">
-          <div 
-            className={`text-center transition-all duration-500 ${
-              isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-            style={{ transitionDelay: isMenuOpen ? '600ms' : '0ms' }}
-          >
-            <p className="text-gray-400 text-sm mb-2">Connect with me</p>
-           <div className="flex justify-center space-x-4">
-             <a
-               href="mailto:shuklaarpit440@gmail.com"
-               className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-500 hover:text-white transition-all duration-300"
-             >
-               <Mail className="w-4 h-4" />
-             </a>
-           
-             <a
-               href="https://www.linkedin.com/in/arpit-shukla-9a8b54358/"
-               target="_blank"
-               rel="noopener noreferrer"
-               className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-500 hover:text-white transition-all duration-300"
-             >
-               <Linkedin className="w-4 h-4" />
-             </a>
-           
-             <a
-               href="tel:+916393818467"
-               className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-500 hover:text-white transition-all duration-300"
-             >
-               <Phone className="w-4 h-4" />
-             </a>
-             
-             <a
-               href="tel:+916393818467"
-               className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-500 hover:text-white transition-all duration-300"
-             >
-               <Phone className="w-4 h-4" />
-             </a>
-           </div>
-          </div>
         </div>
+        
+        {/* Click outside closer (invisible layer below) */}
+        {isMenuOpen && (
+            <div 
+                className="fixed inset-0 top-[350px] z-30" 
+                onClick={() => setIsMenuOpen(false)}
+            />
+        )}
       </div>
     </>
   );

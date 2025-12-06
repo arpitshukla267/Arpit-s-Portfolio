@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
               style={{
                 backdropFilter: "blur(20px)",
                 wordSpacing: "1px",
-                letterSpacing: "0.5px",
+                letterSpacing: "1px",
               }}
             >
               Hello, I'm Arpit
@@ -51,7 +51,7 @@ const Hero: React.FC = () => {
             }`}
           >
             <span
-              className="inline-block bg-clip-text py-4 text-transparent"
+              className="inline-block bg-clip-text md:py-4 text-transparent"
               style={{
                 backgroundImage:
                   "linear-gradient(90deg, #ffffff 0%, #e9e9ff 40%, #dcdcff 100%)",

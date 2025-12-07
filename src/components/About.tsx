@@ -286,10 +286,10 @@ const About: React.FC = () => {
                       <div className="inline-block px-3 py-1 bg-blue-500/20 rounded-full border border-blue-400/30 mb-3">
                         <span className="text-blue-400 text-xs font-semibold">EDUCATION</span>
                       </div>
-                      <h4 className="md:text-2xl text-lg font-bold text-white mb-3">
+                      <h4 className="md:text-2xl text-md font-semibold md:font-bold text-white mb-3">
                         Bachelor of Technology
                       </h4>
-                      <p className="text-blue-400 font-semibold md:text-lg text-base mb-3">
+                      <p className="text-blue-400 font-semibold md:text-lg text-sm mb-3">
                         Computer Science Engineering
                       </p>
                       <p className="text-gray-300 md:text-base text-sm mb-2 font-medium">
@@ -342,10 +342,10 @@ const About: React.FC = () => {
                       <div className="inline-block px-3 py-1 bg-purple-500/20 rounded-full border border-purple-400/30 mb-3">
                         <span className="text-purple-400 text-xs font-semibold">INTERNSHIP</span>
                       </div>
-                      <h4 className="md:text-2xl text-lg font-bold text-white mb-3">
+                      <h4 className="md:text-2xl text-md font-semibold md:font-bold text-white mb-3">
                         Frontend Developer Intern
                       </h4>
-                      <p className="text-purple-400 font-semibold md:text-lg text-base mb-3">
+                      <p className="text-purple-400 font-semibold md:text-lg text-sm mb-3">
                         Yelo India Pvt Ltd
                       </p>
                       <p className="text-gray-300 mb-3 md:text-sm text-xs font-medium">
@@ -372,10 +372,10 @@ const About: React.FC = () => {
                       <div className="inline-block px-3 py-1 bg-white/10 rounded-full border border-white/30 mb-3">
                         <span className="text-white text-xs font-semibold">FULL-TIME</span>
                       </div>
-                      <h4 className="md:text-2xl text-lg font-bold text-white mb-3">
+                      <h4 className="md:text-2xl text-md font-semibold md:font-bold text-white mb-3">
                         Full Time Frontend Developer
                       </h4>
-                      <p className="text-white font-semibold md:text-lg text-base mb-3">
+                      <p className="text-white font-semibold md:text-lg text-sm mb-3">
                         Vedseem Infotech Pvt Ltd
                       </p>
                       <p className="text-gray-300 mb-3 md:text-sm text-xs font-medium">

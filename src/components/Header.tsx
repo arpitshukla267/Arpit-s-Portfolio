@@ -49,7 +49,7 @@ const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-black/80 backdrop-blur-xl py-3'
+            ? 'bg-black py-3'
             : 'bg-transparent py-4'
         }`}
       >
@@ -101,12 +101,12 @@ const Header: React.FC = () => {
           MOBILE MENU (Compact Card Slider)
          ========================================= */}
       <div
-        className={`fixed top-0 left-0 w-full z-40 md:hidden flex flex-col pt-20 px-4 pb-6 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+        className={`fixed top-0 left-0 w-full z-40 backdrop-blur-xl bg-black/50 md:hidden flex flex-col pt-20 px-4 pb-6 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
           isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
         }`}
       >
         {/* Background Blur only for the dropdown area */}
-        <div className="absolute inset-0 bg-black/90 backdrop-blur-3xl shadow-2xl rounded-b-3xl border-b border-white/10" />
+        <div className="absolute inset-0  shadow-2xl rounded-b-3xl border-b border-white/10" />
 
         <div className="relative flex flex-col space-y-3 z-50">
             {navLinks.map((link, index) => (
@@ -115,7 +115,7 @@ const Header: React.FC = () => {
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={`
-                        block w-full bg-white/5 border border-white/5 rounded-xl p-3 
+                        block w-full bg-white/5 backdrop-blur-3xl border border-white/5 rounded-xl p-3 
                         flex items-center justify-between group 
                         transform transition-all duration-300 ease-out
                         hover:bg-white/10 hover:border-purple-500/30 active:scale-95
@@ -127,7 +127,7 @@ const Header: React.FC = () => {
                         {/* <div className="p-2 bg-black/40 rounded-lg text-purple-400 group-hover:text-white group-hover:bg-purple-500/20 transition-colors duration-300">
                             {link.icon}
                         </div> */}
-                        <span className="text-sm font-bold text-gray-200 marcellus-sc-regular tracking-wide">{link.name}</span>
+                        <span className="text-sm font-bold text-purple-400 marcellus-sc-regular tracking-wide">{link.name}</span>
                     </div>
                     <ChevronRight size={16} className="text-gray-600 group-hover:text-purple-400 group-hover:translate-x-1 transition-all duration-300" />
                 </a>

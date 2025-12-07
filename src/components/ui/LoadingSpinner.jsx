@@ -9,11 +9,11 @@ export default function LoadingSpinner() {
   useEffect(() => {
     // alphabet ke fixed direction (tera diya hua data)
     const movements = [
-      { x: -100, y: -100 },   // A
-      { x: -150, y: 70 }, // R
-      { x: 0, y: -80 },   // P
-      { x: 100, y: 100 },  // I
-      { x: 250, y: -100 },  // T
+      { x: -180, y: -120 },   // A
+      { x: -150, y: 100 }, // R
+      { x: 0, y: -100 },   // P
+      { x: 150, y: 100 },  // I
+      { x: 180, y: -120 },  // T
     ];
 
     // 3 sec ke baad letters move krenge
@@ -23,7 +23,13 @@ export default function LoadingSpinner() {
 
       const allLetters = Array.from(letters);
 
-      gsap.timeline({ defaults: { ease: "power3.inOut", duration: 0.5 } })
+      // Kill any conflicting CSS transitions/delays
+      gsap.set(allLetters, {
+        transition: "none",
+        transitionDelay: "0s"
+      });
+
+      gsap.timeline({ defaults: { ease: "power3.inOut", duration: 1 } })
         .to(allLetters, {
           x: (i) => movements[i]?.x ?? 0,
           y: (i) => movements[i]?.y ?? 0,
@@ -32,8 +38,6 @@ export default function LoadingSpinner() {
           scale: 0.6,
           stagger: 0,
         }, 0);
-      
-      
 
     }, 2000);
 

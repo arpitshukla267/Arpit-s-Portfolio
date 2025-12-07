@@ -61,4 +61,16 @@ export const projects: Project[] = [
     liveUrl: "https://gunno-media-production.vercel.app/",
     githubUrl: "https://github.com/arpitshukla267/Gunno-Media-Production",
   },
+    {
+    id: 6,
+    title: 'AI Assistant',
+    description:
+      'An AI-powered assistant dashboard featuring voice interaction, task automation, and integrated widgets for weather, notes, and reminders in a modern interface.',
+    image:
+      'https://media.istockphoto.com/id/1646708089/photo/business-chatting-a-smart-ai-using-an-artificial-intelligence-chatbot-developed-with-ai-robot.webp?a=1&b=1&s=612x612&w=0&k=20&c=tgn0kQY0xWmICNuX0GeQtawqgnNKD8MWlnSqWodMUjY=',
+    category: 'web',
+    technologies: ['JavaScript', 'HTML', 'CSS'],
+    liveUrl: ' https://arpitshukla267.github.io/AI-Assistant/',
+    githubUrl: 'https://github.com/arpitshukla267/AI-Assistant',
+  },
 ];

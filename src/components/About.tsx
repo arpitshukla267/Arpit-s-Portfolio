@@ -215,11 +215,12 @@ const About: React.FC = () => {
                   <div className={`relative h-full bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10 hover:border-${card.color === 'white' ? 'white' : card.color + '-400'}/50 transition-all duration-500 hover:transform hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]`}>
                     <div className="flex flex-col items-center text-center space-y-4">
                       <div className={`
-                        p-4 rounded-xl border transition-all duration-300
+                        p-4 rounded-xl transition-all duration-300
                         ${card.color === 'white' 
-                          ? 'bg-white/10 border-white/20 group-hover:bg-white/20 group-hover:border-white/40' 
-                          : `bg-${card.color}-500/10 border-${card.color}-400/20 group-hover:bg-${card.color}-500/20 group-hover:border-${card.color}-400/40`
-                        }
+                          ? 'bg-white/10 group-hover:bg-white/20' 
+                          : `bg-${card.color} group-hover:bg-${card.color}`
+                        } ${card.color === 'purple' ? 'bg-purple-400/10 group-hover:bg-purple-400/20' : `bg-${card.color}-400/10 group-hover:bg-${card.color}-400/20`}
+                        ${card.color === 'blue' ? 'bg-blue-400/10 group-hover:bg-blue-400/20' : `bg-${card.color}-400/10 group-hover:bg-${card.color}-400/20`}
                       `}>
                         <card.icon 
                           size={32} 
@@ -279,17 +280,17 @@ const About: React.FC = () => {
               }}
               ></div>
 
-              <div className="space-y-24 md:space-y-32 flex flex-col justify-between">
+              <div className="space-y-12 md:space-y-20 flex flex-col justify-between">
                 {/* Education Milestone */}
                 <div 
                   data-milestone="0"
-                  className={`relative flex items-center transition-all duration-700 ease-out ${
+                  className="relative flex items-center"
+                >
+                  <div className={`flex-1 text-right pr-4 md:pr-12 transition-all duration-700 ease-out ${
                     visibleMilestones.includes(0) 
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-20'
-                  }`}
-                >
-                  <div className="flex-1 text-right pr-4 md:pr-12">
+                  }`}>
                     <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-blue-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)]">
                       <div className="inline-block px-3 py-1 bg-blue-500/20 rounded-full border border-blue-400/30 mb-3">
                         <span className="text-blue-400 text-xs font-semibold">EDUCATION</span>
@@ -314,7 +315,7 @@ const About: React.FC = () => {
                     <div 
                       ref={(el) => (milestoneRefs.current[0] = el)}
                       className={`w-6 h-6 bg-blue-400 rounded-full border-4 border-black transition-all duration-500 ${
-                      visibleMilestones.includes(0) ? 'scale-100 animate-pulse' : 'scale-75 opacity-50'
+                      visibleMilestones.includes(0) ? 'scale-100 animate-pulse' : 'scale-75 opacity-0'
                     }`}>
                       <div className="absolute inset-0 bg-blue-400 rounded-full animate-ping opacity-75"></div>
                     </div>
@@ -326,11 +327,7 @@ const About: React.FC = () => {
                 {/* Experience 1 Milestone */}
                 <div 
                   data-milestone="1"
-                  className={`relative flex items-center transition-all duration-700 ease-out ${
-                    visibleMilestones.includes(1) 
-                      ? 'opacity-100 translate-y-0' 
-                      : 'opacity-0 translate-y-20'
-                  }`}
+                  className="relative flex items-center"
                 >
                   <div className="flex-1 pr-8 md:pr-12"></div>
 
@@ -339,13 +336,17 @@ const About: React.FC = () => {
                     <div 
                       ref={(el) => (milestoneRefs.current[1] = el)}
                       className={`w-6 h-6 bg-purple-400 rounded-full border-4 border-black transition-all duration-500 ${
-                      visibleMilestones.includes(1) ? 'scale-100 animate-pulse' : 'scale-75 opacity-50'
+                      visibleMilestones.includes(1) ? 'scale-100 animate-pulse' : 'scale-75 opacity-0'
                     }`}>
                       <div className="absolute inset-0 bg-purple-400 rounded-full animate-ping opacity-75"></div>
                     </div>
                   </div>
 
-                  <div className="flex-1 pl-6 md:pl-12">
+                  <div className={`flex-1 pl-6 md:pl-12 transition-all duration-700 ease-out ${
+                    visibleMilestones.includes(1) 
+                      ? 'opacity-100 translate-y-0' 
+                      : 'opacity-0 translate-y-20'
+                  }`}>
                     <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-purple-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(168,85,247,0.3)]">
                       <div className="inline-block px-3 py-1 bg-purple-500/20 rounded-full border border-purple-400/30 mb-3">
                         <span className="text-purple-400 text-xs font-semibold">INTERNSHIP</span>
@@ -369,13 +370,13 @@ const About: React.FC = () => {
                 {/* Experience 2 Milestone */}
                 <div 
                   data-milestone="2"
-                  className={`relative flex items-center transition-all duration-700 ease-out ${
+                  className="relative flex items-center"
+                >
+                  <div className={`flex-1 text-right pr-4 md:pr-12 transition-all duration-700 ease-out ${
                     visibleMilestones.includes(2) 
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-20'
-                  }`}
-                >
-                  <div className="flex-1 text-right pr-4 md:pr-12">
+                  }`}>
                     <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-white/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
                       <div className="inline-block px-3 py-1 bg-white/10 rounded-full border border-white/30 mb-3">
                         <span className="text-white text-xs font-semibold">FULL-TIME</span>
@@ -400,7 +401,7 @@ const About: React.FC = () => {
                     <div 
                       ref={(el) => (milestoneRefs.current[2] = el)}
                       className={`w-6 h-6 bg-white rounded-full border-4 border-black transition-all duration-500 ${
-                      visibleMilestones.includes(2) ? 'scale-100 animate-pulse' : 'scale-75 opacity-50'
+                      visibleMilestones.includes(2) ? 'scale-100 animate-pulse' : 'scale-75 opacity-0'
                     }`}>
                       <div className="absolute inset-0 bg-white rounded-full animate-ping opacity-75"></div>
                     </div>

@@ -9,11 +9,11 @@ export default function LoadingSpinner() {
   useEffect(() => {
     // alphabet ke fixed direction (tera diya hua data)
     const movements = [
-      { x: -180, y: -120 },   // A
-      { x: -150, y: 100 }, // R
+      { x: -150, y: -120 },   // A
+      { x: -120, y: 100 }, // R
       { x: 0, y: -100 },   // P
-      { x: 150, y: 100 },  // I
-      { x: 180, y: -120 },  // T
+      { x: 120, y: 100 },  // I
+      { x: 150, y: -120 },  // T
     ];
 
     // 3 sec ke baad letters move krenge

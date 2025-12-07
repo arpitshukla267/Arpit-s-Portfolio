@@ -15,7 +15,7 @@ const AnimatedText = ({ text, letterClass = "arpit-letter" }: AnimatedTextProps)
   return (
     <div
       ref={containerRef}
-      className="inline-block leading-relaxed font-extrabold text-6xl tracking-wide"
+      className="inline-block leading-relaxed font-extrabold text-6xl md:text-7xl tracking-wide"
     >
       {text.split("").map((char, i) => {
         if (char === " ") return <span key={i}> </span>;

@@ -1,6 +1,7 @@
 
 
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { GraduationCap, Briefcase, MapPin } from 'lucide-react';
 import SkillsSection from './ui/SkillsSection';
 import AnimatedParagraph from './ui/AnimatedParagraph';
@@ -173,66 +174,73 @@ const About: React.FC = () => {
             </p>
 
             {/* Personal Details Cards - Redesigned */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 my-8 sm:my-12">
-              {/* Location Card */}
-              <div className="group relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-                <div className="relative bg-gradient-to-br from-gray-900/90 to-black/90 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-gray-700/50 hover:border-blue-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]">
-                  <div className="flex flex-col items-center text-center space-y-4">
-                    <div className="p-4 bg-blue-500/10 rounded-xl border border-blue-400/30 group-hover:border-blue-400/60 transition-all duration-300">
-                      <MapPin className="text-blue-400" size={32} />
-                    </div>
-                    <div>
-                      <h4 className="text-lg sm:text-xl font-bold mb-2 text-white tracking-wide">
-                        Location
-                      </h4>
-                      <p className="text-sm sm:text-base text-gray-300 font-medium">
-                        Jhansi, UP, India
-                      </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 my-12">
+              {[
+                {
+                  icon: MapPin,
+                  title: "Location",
+                  subtitle: "Jhansi, UP, India",
+                  color: "blue",
+                  gradient: "from-blue-500/20"
+                },
+                {
+                  icon: GraduationCap,
+                  title: "Education",
+                  subtitle: "B.Tech CSE (U.G)",
+                  color: "purple",
+                  gradient: "from-purple-500/20"
+                },
+                {
+                  icon: Briefcase,
+                  title: "Experience",
+                  subtitle: "Intern At Yelo India",
+                  color: "white",
+                  gradient: "from-white/10"
+                }
+              ].map((card, index) => (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, margin: "-50px" }}
+                  transition={{ 
+                    type: "spring", 
+                    stiffness: 100, 
+                    damping: 12, 
+                    delay: index * 0.3 
+                  }}
+                  className="group relative"
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl`}></div>
+                  <div className={`relative h-full bg-white/5 backdrop-blur-xl p-6 rounded-2xl border border-white/10 hover:border-${card.color === 'white' ? 'white' : card.color + '-400'}/50 transition-all duration-500 hover:transform hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]`}>
+                    <div className="flex flex-col items-center text-center space-y-4">
+                      <div className={`
+                        p-4 rounded-xl border transition-all duration-300
+                        ${card.color === 'white' 
+                          ? 'bg-white/10 border-white/20 group-hover:bg-white/20 group-hover:border-white/40' 
+                          : `bg-${card.color}-500/10 border-${card.color}-400/20 group-hover:bg-${card.color}-500/20 group-hover:border-${card.color}-400/40`
+                        }
+                      `}>
+                        <card.icon 
+                          size={32} 
+                          className={`
+                            transition-colors duration-300
+                            ${card.color === 'white' ? 'text-white' : `text-${card.color}-400`}
+                          `} 
+                        />
+                      </div>
+                      <div>
+                        <h4 className="text-xl font-bold mb-1 text-white tracking-wide">
+                          {card.title}
+                        </h4>
+                        <p className="text-gray-400 font-medium text-sm">
+                          {card.subtitle}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Education Card */}
-              <div className="group relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-                <div className="relative bg-gradient-to-br from-gray-900/90 to-black/90 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-gray-700/50 hover:border-purple-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_30px_rgba(168,85,247,0.3)]">
-                  <div className="flex flex-col items-center text-center space-y-4">
-                    <div className="p-4 bg-purple-500/10 rounded-xl border border-purple-400/30 group-hover:border-purple-400/60 transition-all duration-300">
-                      <GraduationCap className="text-purple-400" size={32} />
-                    </div>
-                    <div>
-                      <h4 className="text-lg sm:text-xl font-bold mb-2 text-white tracking-wide">
-                        Education
-                      </h4>
-                      <p className="text-sm sm:text-base text-gray-300 font-medium">
-                        B.Tech CSE (U.G)
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Experience Card */}
-              <div className="group relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-                <div className="relative bg-gradient-to-br from-gray-900/90 to-black/90 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-gray-700/50 hover:border-white/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]">
-                  <div className="flex flex-col items-center text-center space-y-4">
-                    <div className="p-4 bg-white/10 rounded-xl border border-white/30 group-hover:border-white/60 transition-all duration-300">
-                      <Briefcase className="text-white" size={32} />
-                    </div>
-                    <div>
-                      <h4 className="text-lg sm:text-xl font-bold mb-2 text-white tracking-wide">
-                        Experience
-                      </h4>
-                      <p className="text-sm sm:text-base text-gray-300 font-medium">
-                        Intern At Yelo India
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
@@ -281,7 +289,7 @@ const About: React.FC = () => {
                       : 'opacity-0 translate-y-20'
                   }`}
                 >
-                  <div className="flex-1 text-right pr-6 md:pr-12">
+                  <div className="flex-1 text-right pr-4 md:pr-12">
                     <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-blue-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)]">
                       <div className="inline-block px-3 py-1 bg-blue-500/20 rounded-full border border-blue-400/30 mb-3">
                         <span className="text-blue-400 text-xs font-semibold">EDUCATION</span>
@@ -312,7 +320,7 @@ const About: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex-1 pl-8 md:pl-12"></div>
+                  <div className="flex-1 pl-6 md:pl-12"></div>
                 </div>
 
                 {/* Experience 1 Milestone */}
@@ -324,7 +332,7 @@ const About: React.FC = () => {
                       : 'opacity-0 translate-y-20'
                   }`}
                 >
-                  <div className="flex-1 pr-6 md:pr-12"></div>
+                  <div className="flex-1 pr-8 md:pr-12"></div>
 
                   {/* Animated Milestone Dot */}
                   <div className="absolute left-1/2 transform -translate-x-1/2">
@@ -367,7 +375,7 @@ const About: React.FC = () => {
                       : 'opacity-0 translate-y-20'
                   }`}
                 >
-                  <div className="flex-1 text-right pr-6 md:pr-12">
+                  <div className="flex-1 text-right pr-4 md:pr-12">
                     <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-white/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
                       <div className="inline-block px-3 py-1 bg-white/10 rounded-full border border-white/30 mb-3">
                         <span className="text-white text-xs font-semibold">FULL-TIME</span>

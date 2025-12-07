@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Home, User, Briefcase, Phone, Menu, X, ChevronRight } from 'lucide-react';
 
 const Header: React.FC = () => {
@@ -101,37 +102,60 @@ const Header: React.FC = () => {
           MOBILE MENU (Compact Card Slider)
          ========================================= */}
       <div
-        className={`fixed top-0 left-0 w-full z-40 backdrop-blur-xl bg-black/50 md:hidden flex flex-col pt-20 px-4 pb-6 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-          isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
+        className={`fixed top-0 left-0 w-full z-40 backdrop-blur-xs bg-black/50 md:hidden flex flex-col pt-20 px-4 pb-6 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
+        style={{ transitionDelay: isMenuOpen ? '0s' : '1.6s' }} // Wait for items to exit (approx 1.5s) before fading bg
       >
         {/* Background Blur only for the dropdown area */}
         <div className="absolute inset-0  shadow-2xl rounded-b-3xl border-b border-white/10" />
 
-        <div className="relative flex flex-col space-y-3 z-50">
-            {navLinks.map((link, index) => (
-                <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className={`
-                        block w-full bg-white/5 backdrop-blur-3xl border border-white/5 rounded-xl p-3 
-                        flex items-center justify-between group 
-                        transform transition-all duration-300 ease-out
-                        hover:bg-white/10 hover:border-purple-500/30 active:scale-95
-                        ${isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'}
-                    `}
-                    style={{ transitionDelay: `${index * 50}ms` }}
-                >
-                    <div className="flex items-center space-x-3">
-                        {/* <div className="p-2 bg-black/40 rounded-lg text-purple-400 group-hover:text-white group-hover:bg-purple-500/20 transition-colors duration-300">
-                            {link.icon}
-                        </div> */}
-                        <span className="text-sm font-bold text-purple-400 marcellus-sc-regular tracking-wide">{link.name}</span>
-                    </div>
-                    <ChevronRight size={16} className="text-gray-600 group-hover:text-purple-400 group-hover:translate-x-1 transition-all duration-300" />
-                </a>
-            ))}
+        <div 
+            className="relative flex flex-col space-y-1 z-50"
+        >
+            <AnimatePresence>
+                {isMenuOpen && navLinks.map((link, index) => (
+                    <motion.a
+                        key={link.name}
+                        href={link.href}
+                        onClick={(e) => handleNavClick(e, link.href)}
+                        initial={{ opacity: 0, y: "-100%" }} 
+                        animate={{ 
+                            opacity: 1, 
+                            y: 0,
+                            transition: {
+                                delay: index * 0.1, // Faster entrance
+                                duration: 0.5,
+                                ease: "easeOut"
+                            }
+                        }}
+                        exit={{ 
+                            opacity: 0, 
+                            y: "-100%",
+                            transition: { 
+                                delay: (navLinks.length - 1 - index) * 0.05, // Slower sequence (approx 1.2s total wait for top item)
+                                duration: 0.2,
+                                ease: "easeInOut" // Smoother easing
+                            } 
+                        }}
+                        className={`
+                            block w-full bg-white/5 backdrop-blur-3xl border border-white/5 rounded-xl p-3 
+                            flex items-center justify-between group 
+                            transform transition-colors duration-300
+                            hover:bg-white/10 hover:border-purple-500/30 active:scale-95
+                        `}
+                        style={{ 
+                            zIndex: navLinks.length - index, 
+                            position: 'relative'
+                        }}
+                    >
+                        <div className="flex items-center space-x-3">
+                            <span className="text-md font-bold text-purple-400 marcellus-sc-regular tracking-wide">{link.name}</span>
+                        </div>
+                        <ChevronRight size={16} className="text-gray-600 group-hover:text-purple-400 group-hover:translate-x-1 transition-all duration-300" />
+                    </motion.a>
+                ))}
+            </AnimatePresence>
         </div>
         
         {/* Click outside closer (invisible layer below) */}

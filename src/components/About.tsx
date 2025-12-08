@@ -276,11 +276,11 @@ const About: React.FC = () => {
                 style={{
                 height: "0%",
                 backgroundImage:
-                  "linear-gradient(90deg, #60a5fa 0%, #a855f7 20%, #9333ea 40%, #c026d3 60%, #db2777 80%, #e879f9 100%)",
+                  "linear-gradient(180deg, #60a5fa 0%, #a855f7 20%, #9333ea 40%, #c026d3 60%, #db2777 80%, #e879f9 100%)",
               }}
               ></div>
 
-              <div className="space-y-12 md:space-y-20 flex flex-col justify-between">
+              <div className="space-y-5 md:space-y-20 flex flex-col justify-between">
                 {/* Education Milestone */}
                 <div 
                   data-milestone="0"
@@ -291,7 +291,7 @@ const About: React.FC = () => {
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-20'
                   }`}>
-                    <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-blue-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)]">
+                    <div className="bg-gradient-to-br from-blue-900/25 to-black/95 backdrop-blur-xl px-3 py-6 md:p-8 rounded-2xl border border-gray-700/50 hover:border-blue-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(59,130,246,0.3)]">
                       <div className="inline-block px-3 py-1 bg-blue-500/20 rounded-full border border-blue-400/30 mb-3">
                         <span className="text-blue-400 text-xs font-semibold">EDUCATION</span>
                       </div>
@@ -347,7 +347,7 @@ const About: React.FC = () => {
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-20'
                   }`}>
-                    <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-purple-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(168,85,247,0.3)]">
+                    <div className="bg-gradient-to-br from-purple-900/25 to-black/95 backdrop-blur-xl px-4 py-6 md:p-8 rounded-2xl border border-gray-700/50 hover:border-purple-400/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(168,85,247,0.3)]">
                       <div className="inline-block px-3 py-1 bg-purple-500/20 rounded-full border border-purple-400/30 mb-3">
                         <span className="text-purple-400 text-xs font-semibold">INTERNSHIP</span>
                       </div>
@@ -377,7 +377,7 @@ const About: React.FC = () => {
                       ? 'opacity-100 translate-y-0' 
                       : 'opacity-0 translate-y-20'
                   }`}>
-                    <div className="bg-gradient-to-br from-gray-900/95 to-black/95 backdrop-blur-xl p-5 md:p-8 rounded-2xl border border-gray-700/50 hover:border-white/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                    <div className="bg-gradient-to-br from-gray-200/15 to-black/95 backdrop-blur-xl px-4 py-6 md:p-8 rounded-2xl border border-gray-700/50 hover:border-white/70 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
                       <div className="inline-block px-3 py-1 bg-white/10 rounded-full border border-white/30 mb-3">
                         <span className="text-white text-xs font-semibold">FULL-TIME</span>
                       </div>

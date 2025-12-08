@@ -102,9 +102,9 @@ const Header: React.FC = () => {
           MOBILE MENU (Compact Card Slider)
          ========================================= */}
       <div
-        className={`fixed top-0 left-0 w-full z-40 backdrop-blur-xs bg-black/50 md:hidden flex flex-col pt-20 px-4 pb-6 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+        className={`fixed top-0 left-0 w-full z-40 md:hidden flex flex-col pt-20 px-4 pb-6 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
           isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
+        }`} //backdrop-blur-xs bg-black/50
         style={{ transitionDelay: isMenuOpen ? '0s' : '1.6s' }} // Wait for items to exit (approx 1.5s) before fading bg
       >
         {/* Background Blur only for the dropdown area */}

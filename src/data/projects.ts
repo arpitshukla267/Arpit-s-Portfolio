@@ -49,19 +49,19 @@ export const projects: Project[] = [
     liveUrl: "https://surpriselly.vercel.app/",
     githubUrl: "https://github.com/arpitshukla267/Surpriselly",
   },
+  // {
+  //   id: 5,
+  //   title: "Gunno Media Productions - Portfolio",
+  //   description:
+  //     "A sleek portfolio website built for a media production team to showcase projects, services, and client collaborations with responsive layouts and dynamic animations.",
+  //   image:
+  //     "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fG1lZGlhJTIwcHJvZHVjdGlvbnxlbnwwfHwwfHx8MA%3D%3D",
+  //   category: "web",
+  //   technologies: ["React", "Javascript", "Tailwind", "Framer-Motion"],
+  //   liveUrl: "https://gunno-media-production.vercel.app/",
+  //   githubUrl: "https://github.com/arpitshukla267/Gunno-Media-Production",
+  // },
   {
-    id: 5,
-    title: "Gunno Media Productions - Portfolio",
-    description:
-      "A sleek portfolio website built for a media production team to showcase projects, services, and client collaborations with responsive layouts and dynamic animations.",
-    image:
-      "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fG1lZGlhJTIwcHJvZHVjdGlvbnxlbnwwfHwwfHx8MA%3D%3D",
-    category: "web",
-    technologies: ["React", "Javascript", "Tailwind", "Framer-Motion"],
-    liveUrl: "https://gunno-media-production.vercel.app/",
-    githubUrl: "https://github.com/arpitshukla267/Gunno-Media-Production",
-  },
-    {
     id: 6,
     title: 'AI Assistant',
     description:

@@ -38,17 +38,17 @@ export const projects: Project[] = [
     liveUrl: "https://knect-hotel.vercel.app/",
     githubUrl: "https://github.com/arpitshukla267/AI-Assistant",
   },
-  {
-    id: 4,
-    title: "Surpriselly - A Gifting App",
-    description:
-      "Your one stop gifting destination - surprieses delivered with love.",
-    image: "https://images.pexels.com/photos/264771/pexels-photo-264771.jpeg",
-    category: "web",
-    technologies: ["React", "Javascript", "Tailwind", "Framer-Motion"],
-    liveUrl: "https://surpriselly.vercel.app/",
-    githubUrl: "https://github.com/arpitshukla267/Surpriselly",
-  },
+  // {
+  //   id: 4,
+  //   title: "Surpriselly - A Gifting App",
+  //   description:
+  //     "Your one stop gifting destination - surprieses delivered with love.",
+  //   image: "https://images.pexels.com/photos/264771/pexels-photo-264771.jpeg",
+  //   category: "web",
+  //   technologies: ["React", "Javascript", "Tailwind", "Framer-Motion"],
+  //   liveUrl: "https://surpriselly.vercel.app/",
+  //   githubUrl: "https://github.com/arpitshukla267/Surpriselly",
+  // },
   // {
   //   id: 5,
   //   title: "Gunno Media Productions - Portfolio",

@@ -108,7 +108,7 @@ const Header: React.FC = () => {
         style={{ transitionDelay: isMenuOpen ? '0s' : '1.6s' }} // Wait for items to exit (approx 1.5s) before fading bg
       >
         {/* Background Blur only for the dropdown area */}
-        <div className="absolute inset-0  shadow-2xl rounded-b-3xl border-b border-white/10" />
+        <div className="absolute inset-0 rounded-b-3xl" />
 
         <div 
             className="relative flex flex-col space-y-1 z-50"

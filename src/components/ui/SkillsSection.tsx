@@ -42,7 +42,7 @@ export default function SkillsSection() {
       {/* 🔥 Glowing Conic Gradient Behind Cards */}
       <div className="absolute inset-0 -top-20 flex justify-center items-center -z-10">
         <div
-          className="w-[80%] h-[80%] rounded-full blur-3xl opacity-40"
+          className="w-[60%] h-[60%] rounded-full blur-3xl opacity-40"
           style={{
             background: `conic-gradient(
               from 0deg at 50% 50%,
@@ -58,22 +58,27 @@ export default function SkillsSection() {
       {/* Cards */}
       <div
         ref={sectionRef}
-        className={`relative mt-10 flex flex-col lg:flex-row gap-10 items-center justify-center transition-opacity duration-1000 ${
+        className={`relative mt-10 flex flex-col lg:flex-row gap-10 items-start justify-center transition-opacity duration-1000 ${
           isVisible ? 'opacity-100' : 'opacity-0 translate-y-10'
         }`}
       >
         {skills.map((skill) => (
           <div
             key={skill.id}
-            className="bg-black/40 backdrop-blur-xl h-[22rem] flex flex-col justify-between gap-3 p-6 rounded-3xl border border-white/10 w-80 lg:w-96 text-white relative z-20 hover:scale-105 duration-500 transition-transform shadow-xl"
+            className="bg-black/40 backdrop-blur-xl h-[22rem] flex flex-col p-6 rounded-3xl border border-white/10 w-80 lg:w-96 text-white relative z-20 hover:scale-105 duration-500 transition-transform shadow-xl"
           >
-            <div>
-              <h2 className="text-xl font-semibold poppins-bold">{`0${skill.id}`}</h2>
-              <h3 className="text-2xl font-bold poppins-bold mb-2">{skill.title}</h3>
-              <div className='mt-5'>          
-                  <p className="text-gray-200 text-md mb-4">{skill.desc}</p>
-              </div>
+            {/* Fixed height for number + title section to accommodate 2-line titles */}
+            <div className="h-[5.5rem] mb-4">
+              <h2 className="text-xl font-semibold poppins-bold mb-1">{`0${skill.id}`}</h2>
+              <h3 className="text-2xl font-bold poppins-bold leading-tight">{skill.title}</h3>
             </div>
+            
+            {/* Description - fixed height to ensure tags align */}
+            <div className='h-[6.5rem] mb-4 '>          
+              <p className="text-gray-200 text-md">{skill.desc}</p>
+            </div>
+            
+            {/* Tags - aligned at bottom with fixed position */}
             <div className="flex flex-wrap gap-2">
               {skill.tags.map((tag) => (
                 <span

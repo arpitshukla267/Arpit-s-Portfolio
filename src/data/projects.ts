@@ -5,6 +5,17 @@ import logo from '../assets/logo.png';
 
 export const projects: Project[] = [
   {
+    id: 0,
+    title: "Snapsite",
+    description:
+      "A drag-and-drop website builder that lets users create, publish, and share reusable templates, with each template clearly showing the creator’s name.",
+    image: "https://i.pinimg.com/736x/ad/9f/46/ad9f464cd6d69085ef374ed30458473a.jpg",
+    category: "web",
+    technologies: ["NextJs", "Typescript" , "Tailwind CSS", "NodeJs", "Express" , "MongoDB"],
+    liveUrl: "https://snapsite-virid.vercel.app",
+    githubUrl: "https://github.com/arpitshukla267/snapsite",
+  },
+  {
     id: 1,
     title: "Arpit's Dashboard",
     description:

@@ -12,13 +12,13 @@ const skills = [
     id: 2,
     title: 'Backend',
     desc: 'Logic, APIs and databases – the engine behind the experience.',
-    tags: ['Node.js', 'Express', 'MongoDB', 'Mongoose'],
+    tags: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'WebSockets'],
   },
   {
     id: 3,
-    title: 'Programming Fundamentals',
-    desc: 'Writing efficient, low-level solutions and building a strong foundation for problem-solving through C and C++.',
-    tags: ['C Programming', 'C++'],
+    title: 'Devops & Tools',
+    desc: 'Building robust, end-to-end pipelines that ensure seamless delivery, scalability, and production-ready applications.',
+    tags: ['Github', 'Vercel', 'Postman', 'Figma', 'Render'],
   }
 ];
 

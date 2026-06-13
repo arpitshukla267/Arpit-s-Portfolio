@@ -12,7 +12,7 @@ const skills = [
     id: 2,
     title: 'Backend',
     desc: 'Logic, APIs and databases – the engine behind the experience.',
-    tags: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'WebSockets'],
+    tags: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'WebSockets', 'PostgreSQL'],
   },
   {
     id: 3,
@@ -83,7 +83,7 @@ export default function SkillsSection() {
               {skill.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 text-sm border border-white/20 rounded-full text-gray-200"
+                  className="px-3 py-2 text-sm border border-white/20 rounded-xl bg-white/5 text-gray-200"
                 >
                   {tag}
                 </span>

@@ -9,14 +9,42 @@ export const projects: Project[] = [
     title: "Snapsite",
     description:
       "A drag-and-drop website builder that lets users create, publish, and share reusable templates, with each template clearly showing the creator’s name.",
-    image: "https://i.pinimg.com/736x/ad/9f/46/ad9f464cd6d69085ef374ed30458473a.jpg",
+    image:
+      "https://i.pinimg.com/736x/4d/dc/d5/4ddcd52224a837fa8809a8de849fe6d6.jpg",
     category: "web",
-    technologies: ["NextJs", "Typescript" , "Tailwind CSS", "NodeJs", "Express" , "MongoDB"],
+    technologies: [
+      "NextJs",
+      "Typescript",
+      "Tailwind CSS",
+      "NodeJs",
+      "Express",
+      "MongoDB",
+    ],
     liveUrl: "https://snapsite-virid.vercel.app",
     githubUrl: "https://github.com/arpitshukla267/snapsite",
   },
   {
     id: 1,
+    title: "Querymate",
+    description:
+      "An AI-powered chatbot platform that enables businesses to create custom chatbots using their own knowledge base. Supports RAG-based retrieval, vector search, and seamless LLM integration for accurate responses.(Uses Ollama for LLM and runs locally)",
+    image:
+      "https://i.pinimg.com/736x/06/6b/f4/066bf4b6ee61136bda6f7e8d8d710e8f.jpg",
+    category: "web",
+    technologies: [
+      "NextJs",
+      "Tailwind CSS",
+      "NodeJs",
+      "Express",
+      "PostgreSQL",
+      "Pgvector",
+      "Ollama",
+    ],
+    liveUrl: "https://querymate-lake.vercel.app/",
+    githubUrl: "https://github.com/arpitshukla267/snapsite",
+  },
+  {
+    id: 2,
     title: "Arpit's Dashboard",
     description:
       "My dashboard lets me check and reply to project inquiries, manage my work, and customize the UI and its elements.",
@@ -27,7 +55,7 @@ export const projects: Project[] = [
     githubUrl: "https://bundelkhandchamberofcommerce.com/",
   },
   {
-    id: 2,
+    id: 3,
     title: "Camperz - A Camping App",
     description:
       "A comprehensive camping app that helps users find campsites, plan trips, and share experiences with a community of outdoor enthusiasts.",
@@ -39,7 +67,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/arpitshukla267/camperz",
   },
   {
-    id: 3,
+    id: 4,
     title: "KnectHotel",
     description:
       "A hotel management platform built for a client, featuring guest onboarding, reservation handling, service requests, hotel operations tools, and a clean modern interface optimized for both mobile and desktop.",
@@ -73,15 +101,15 @@ export const projects: Project[] = [
   //   githubUrl: "https://github.com/arpitshukla267/Gunno-Media-Production",
   // },
   {
-    id: 6,
-    title: 'AI Assistant',
+    id: 5,
+    title: "AI Assistant",
     description:
-      'An AI-powered assistant dashboard featuring voice interaction, task automation, and integrated widgets for weather, notes, and reminders in a modern interface.',
+      "An AI-powered assistant dashboard featuring voice interaction, task automation, and integrated widgets for weather, notes, and reminders in a modern interface.",
     image:
-      'https://media.istockphoto.com/id/1646708089/photo/business-chatting-a-smart-ai-using-an-artificial-intelligence-chatbot-developed-with-ai-robot.webp?a=1&b=1&s=612x612&w=0&k=20&c=tgn0kQY0xWmICNuX0GeQtawqgnNKD8MWlnSqWodMUjY=',
-    category: 'web',
-    technologies: ['JavaScript', 'HTML', 'CSS'],
-    liveUrl: ' https://arpitshukla267.github.io/AI-Assistant/',
-    githubUrl: 'https://github.com/arpitshukla267/AI-Assistant',
+      "https://media.istockphoto.com/id/1646708089/photo/business-chatting-a-smart-ai-using-an-artificial-intelligence-chatbot-developed-with-ai-robot.webp?a=1&b=1&s=612x612&w=0&k=20&c=tgn0kQY0xWmICNuX0GeQtawqgnNKD8MWlnSqWodMUjY=",
+    category: "web",
+    technologies: ["JavaScript", "HTML", "CSS"],
+    liveUrl: " https://arpitshukla267.github.io/AI-Assistant/",
+    githubUrl: "https://github.com/arpitshukla267/AI-Assistant",
   },
 ];

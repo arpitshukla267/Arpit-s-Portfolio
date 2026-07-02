@@ -4,22 +4,49 @@ import React, { useRef, useState } from 'react';
 const skills = [
   {
     id: 1,
-    title: 'Frontend',
+    title: "Frontend",
     desc: "Building interfaces that don’t just look good – they feel good",
-    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Next Js', 'Tailwind CSS', 'Typescript'],
+    tags: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Next Js",
+      "Tailwind CSS",
+      "Typescript",
+      "REST API Integration",
+      "Context API",
+    ],
   },
   {
     id: 2,
-    title: 'Backend',
-    desc: 'Logic, APIs and databases – the engine behind the experience.',
-    tags: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'WebSockets', 'PostgreSQL'],
+    title: "Backend",
+    desc: "Logic, APIs and databases – the engine behind the experience.",
+    tags: [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "WebSockets",
+      "PostgreSQL",
+      "Pgvector",
+      "RAG",
+    ],
   },
   {
     id: 3,
-    title: 'Devops & Tools',
-    desc: 'Building robust, end-to-end pipelines that ensure seamless delivery, scalability, and production-ready applications.',
-    tags: ['Github', 'Vercel', 'Postman', 'Figma', 'Render'],
-  }
+    title: "Devops & Tools",
+    desc: "Building robust, end-to-end pipelines that ensure seamless delivery, scalability, and production-ready applications.",
+    tags: [
+      "Github",
+      "Vercel",
+      "Postman",
+      "Render",
+      "Hostinger",
+      "Cloud Deployment",
+      "DNS & Domain Configuration",
+    ],
+  },
 ];
 
 export default function SkillsSection() {

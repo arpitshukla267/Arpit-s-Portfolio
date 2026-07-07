@@ -35,9 +35,10 @@ const skills = [
   },
   {
     id: 3,
-    title: "Devops & Tools",
+    title: "Devops, Tools & Deployment",
     desc: "Building robust, end-to-end pipelines that ensure seamless delivery, scalability, and production-ready applications.",
     tags: [
+      "Docker",
       "Github",
       "Vercel",
       "Postman",

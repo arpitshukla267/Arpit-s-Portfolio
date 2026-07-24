@@ -58,7 +58,17 @@ const Header: React.FC = () => {
             {/* Logo */}
           <a
             href="/"
-            className="text-xl marcellus-sc-regular text-white hover:text-purple-400 transition-colors duration-300 relative z-50"
+            className="
+              text-xl marcellus-sc-regular text-white
+              hover:text-purple-400
+              transition-colors duration-300
+              relative z-50
+              outline-none
+              focus:outline-none
+              focus:ring-0
+              focus-visible:outline-none
+              focus-visible:ring-0
+            "
             style={{ letterSpacing: '1px' }}
           >
             A

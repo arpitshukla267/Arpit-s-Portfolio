@@ -15,7 +15,6 @@ const skills = [
       "Tailwind CSS",
       "Typescript",
       "REST API Integration",
-      "Context API",
     ],
   },
   {
@@ -35,15 +34,15 @@ const skills = [
   },
   {
     id: 3,
-    title: "DevOps & Deployment",
-    desc: "Building robust, end-to-end pipelines that ensure seamless delivery, scalability, and production-ready applications.",
+    title: "DevOps & Tools",
+    desc: "Tools and workflows that keep the web running smoothly.",
     tags: [
       "Docker",
       "AWS EC2",
+      "CI/CD (GitHub Actions)",
+      "Git/GitHub",
       "Vercel",
       "Render",
-      "Hostinger",
-      "DNS & Domain Configuration",
     ],
   },
 ];
@@ -95,13 +94,13 @@ export default function SkillsSection() {
           >
             {/* Fixed height for number + title section to accommodate 2-line titles */}
             <div className="h-[5.5rem] mb-4">
-              <h2 className="text-xl font-semibold poppins-bold mb-1">{`0${skill.id}`}</h2>
-              <h3 className="text-2xl font-bold poppins-bold leading-tight">{skill.title}</h3>
+              <h2 className="text-xl font-semibold poppins-medium mb-1">{`0${skill.id}`}</h2>
+              <h3 className="text-2xl font-bold poppins-medium leading-tight">{skill.title}</h3>
             </div>
             
             {/* Description - fixed height to ensure tags align */}
             <div className='h-[6.5rem] mb-4 '>          
-              <p className="text-gray-200 text-md">{skill.desc}</p>
+              <p className="text-gray-200 poppins-light text-md">{skill.desc}</p>
             </div>
             
             {/* Tags - aligned at bottom with fixed position */}

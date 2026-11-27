@@ -1,14 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef } from "react";
-import {
-  motion,
-  useInView,
-  useMotionValue,
-  useTransform,
-  animate,
-  MotionValue,
-} from "framer-motion";
+import { motion, useInView } from "framer-motion"; // use "motion/react" if that's what the rest of your project uses
 
 /* ---------- Theme (matches the rest of the portfolio) ---------- */
 const BLUE = "#60a5fa";
@@ -145,6 +138,7 @@ interface PathPoint {
 function usePathPoints(pathD: string, fractions: number[]) {
   const pathRef = useRef<SVGPathElement>(null);
   const pointsRef = useRef<PathPoint[]>([]);
+  const pathLengthRef = useRef(0);
   const [, bump] = React.useReducer((n: number) => n + 1, 0);
 
   useEffect(() => {
@@ -152,6 +146,7 @@ function usePathPoints(pathD: string, fractions: number[]) {
     if (!path) return;
 
     const len = path.getTotalLength();
+    pathLengthRef.current = len;
     pointsRef.current = fractions.map((f) => {
       const pt = path.getPointAtLength(len * f);
       return { x: pt.x, y: pt.y };
@@ -162,6 +157,7 @@ function usePathPoints(pathD: string, fractions: number[]) {
   return {
     pathRef,
     points: pointsRef.current,
+    pathLength: pathLengthRef.current,
   };
 }
 
@@ -176,69 +172,6 @@ function renderStepTitle(title: string | readonly string[]) {
   }
   return title;
 }
-
-/* ---------- Progress-driven pieces (all synced to the line) ---------- */
-
-function MarkerDot({
-  progress,
-  at,
-  cx,
-  cy,
-  color,
-}: {
-  progress: MotionValue<number>;
-  at: number;
-  cx: number;
-  cy: number;
-  color: string;
-}) {
-  const opacity = useTransform(progress, [at - 0.04, at], [0.25, 1]);
-  const scale = useTransform(
-    progress,
-    [at - 0.04, at, at + 0.05],
-    [0.6, 1.25, 1],
-  );
-  return (
-    <motion.circle
-      cx={cx}
-      cy={cy}
-      r="5"
-      fill={color}
-      style={{
-        opacity,
-        scale,
-        transformBox: "fill-box",
-        transformOrigin: "center",
-      }}
-    />
-  );
-}
-
-function StepLabel({
-  progress,
-  at,
-  style,
-  children,
-}: {
-  progress: MotionValue<number>;
-  at: number;
-  style: React.CSSProperties;
-  children: React.ReactNode;
-}) {
-  const opacity = useTransform(progress, [at - 0.02, at + 0.08], [0, 1]);
-  const y = useTransform(progress, [at - 0.02, at + 0.08], [10, 0]);
-  return (
-    // Outer div: positioning only (left/top/width/transform)
-    <div className="absolute" style={style}>
-      {/* Inner motion.div: animation only (opacity/y), so transforms never clash */}
-      <motion.div className="relative" style={{ opacity, y }}>
-        {children}
-      </motion.div>
-    </div>
-  );
-}
-
-const CURVE_DURATION = 2.6;
 
 export default function Journey() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -257,21 +190,7 @@ export default function Journey() {
   });
 
   const fractions = useMemo(() => STEPS.map((s) => s.pathAt), []);
-  const { pathRef, points } = usePathPoints(CURVE_PATH, fractions);
-
-  /* One progress value (0 → 1) drives the line, dots and labels */
-  const progress = useMotionValue(0);
-  // Hide the round cap at progress 0 so no stray dot shows before the draw starts
-  const lineOpacity = useTransform(progress, [0, 0.01], [0, 1]);
-
-  useEffect(() => {
-    if (!isCurveInView) return;
-    const controls = animate(progress, 1, {
-      duration: CURVE_DURATION,
-      ease: [0.45, 0, 0.25, 1], // smooth ease-in-out
-    });
-    return () => controls.stop();
-  }, [isCurveInView, progress]);
+  const { pathRef, points, pathLength } = usePathPoints(CURVE_PATH, fractions);
 
   const handleContactClick = () => {
     const contact = document.querySelector("#contact");
@@ -288,7 +207,7 @@ export default function Journey() {
     <section
       ref={sectionRef}
       id="journey"
-      className="relative w-full overflow-hidden bg-black py-16 md:min-h-screen md:py-32"
+      className="relative w-full overflow-hidden bg-black py-16 md:min-h-screen md:py-32 [content-visibility:auto]"
     >
       <div className="mx-auto max-w-[95vw] px-4 md:max-w-[90vw] md:px-12">
         {/* Mobile — vertical process timeline */}
@@ -485,42 +404,37 @@ export default function Journey() {
                   strokeLinecap="round"
                 />
 
-                {/* animated gradient line, driven by progress */}
-                <motion.path
-                  d={CURVE_PATH}
-                  fill="none"
-                  stroke="url(#journeyCurve)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  style={{ pathLength: progress, opacity: lineOpacity }}
-                />
+                {/* Animated line: rendered only once the real length is measured,
+                    so dasharray never changes mid-animation (no jump/flicker) */}
+                {pathLength > 0 && (
+                  <motion.path
+                    d={CURVE_PATH}
+                    fill="none"
+                    stroke="url(#journeyCurve)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeDasharray={pathLength}
+                    initial={{ strokeDashoffset: pathLength }}
+                    animate={
+                      isCurveInView
+                        ? { strokeDashoffset: 0 }
+                        : { strokeDashoffset: pathLength }
+                    }
+                    transition={{
+                      duration: 2.2,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{
+                      willChange: isCurveInView ? "stroke-dashoffset" : "auto",
+                    }}
+                  />
+                )}
 
+                {/* static milestone dots */}
                 {points.map((point, index) => {
                   const step = STEPS[index];
-                  const isCurrent = index === STEPS.length - 1;
                   return (
                     <g key={step.id}>
-                      {isCurrent && (
-                        <motion.circle
-                          cx={point.x}
-                          cy={point.y}
-                          fill="none"
-                          stroke={step.color}
-                          strokeWidth="2"
-                          initial={{ r: 14, opacity: 0 }}
-                          animate={
-                            isCurveInView
-                              ? { r: [14, 30], opacity: [0.7, 0] }
-                              : { r: 14, opacity: 0 }
-                          }
-                          transition={{
-                            duration: 1.8,
-                            repeat: Infinity,
-                            ease: "easeOut",
-                            delay: CURVE_DURATION,
-                          }}
-                        />
-                      )}
                       <circle cx={point.x} cy={point.y} r="14" fill="#000" />
                       <circle
                         cx={point.x}
@@ -531,18 +445,18 @@ export default function Journey() {
                         strokeOpacity="0.35"
                         strokeWidth="1.5"
                       />
-                      <MarkerDot
-                        progress={progress}
-                        at={step.pathAt}
+                      <circle
                         cx={point.x}
                         cy={point.y}
-                        color={step.color}
+                        r="5"
+                        fill={step.color}
                       />
                     </g>
                   );
                 })}
               </svg>
 
+              {/* static labels */}
               {points.map((point, index) => {
                 const step = STEPS[index];
                 const { label, watermark } = step;
@@ -550,10 +464,9 @@ export default function Journey() {
                 const top = (point.y / VB_H) * 100 + (label.topOffset ?? 0);
 
                 return (
-                  <StepLabel
+                  <div
                     key={`label-${step.id}`}
-                    progress={progress}
-                    at={step.pathAt}
+                    className="absolute"
                     style={{
                       left: `${left}%`,
                       top: `${top}%`,
@@ -596,7 +509,7 @@ export default function Journey() {
                         {step.desc}
                       </p>
                     </div>
-                  </StepLabel>
+                  </div>
                 );
               })}
             </div>

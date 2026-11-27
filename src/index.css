@@ -7,10 +7,19 @@
 @import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=BBH+Sans+Bogle&display=swap');
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+
+.cooper-heading {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  letter-spacing: 0.01em;
+}
 
 .adieu-regular {
   font-family: "Archivo", sans-serif;

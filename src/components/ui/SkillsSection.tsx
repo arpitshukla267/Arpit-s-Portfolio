@@ -1,5 +1,5 @@
-'use client';
-import React, { useRef, useState } from 'react';
+"use client";
+import React, { useRef, useState } from "react";
 
 const skills = [
   {
@@ -43,6 +43,7 @@ const skills = [
       "Git/GitHub",
       "Vercel",
       "Render",
+      "Hostinger"
     ],
   },
 ];
@@ -53,14 +54,17 @@ export default function SkillsSection() {
 
   return (
     <section className="relative min-h-[135vh] mt-[10rem] md:mt-[20rem] lg:min-h-[155vh] overflow-visible">
+      {/* Cooper Black-style font (Caprasimo) from Google Fonts */}
+    
+
       {/* Sticky Heading */}
       <div className="sticky top-1/2 lg:-translate-y-1/2 flex justify-center items-center z-10 text-center pointer-events-none">
         <h2
-          className={`text-[12vw] lg:text-[10vw] leading-none font-extrabold transition-all duration-1000 ${
-            isVisible ? 'opacity-80 translate-y-0' : 'opacity-0 translate-y-10'
+          className={`cooper-heading font-bold text-[12vw] lg:text-[10vw] leading-none transition-all duration-1000 ${
+            isVisible ? "opacity-80 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <span className=" text-white playfair-display ">THINGS I AM GOOD AT</span>
+          <span className="text-white">THINGS I AM <br/>GOOD AT</span>
         </h2>
       </div>
 
@@ -84,7 +88,7 @@ export default function SkillsSection() {
       <div
         ref={sectionRef}
         className={`relative mt-10 flex flex-col lg:flex-row gap-10 items-start justify-center transition-opacity duration-1000 ${
-          isVisible ? 'opacity-100' : 'opacity-0 translate-y-10'
+          isVisible ? "opacity-100" : "opacity-0 translate-y-10"
         }`}
       >
         {skills.map((skill) => (
@@ -95,14 +99,18 @@ export default function SkillsSection() {
             {/* Fixed height for number + title section to accommodate 2-line titles */}
             <div className="h-[5.5rem] mb-4">
               <h2 className="text-xl font-semibold poppins-medium mb-1">{`0${skill.id}`}</h2>
-              <h3 className="text-2xl font-bold poppins-medium leading-tight">{skill.title}</h3>
+              <h3 className="text-2xl font-bold poppins-medium leading-tight">
+                {skill.title}
+              </h3>
             </div>
-            
+
             {/* Description - fixed height to ensure tags align */}
-            <div className='h-[6.5rem] mb-4 '>          
-              <p className="text-gray-200 poppins-light text-md">{skill.desc}</p>
+            <div className="h-[6.5rem] mb-4 ">
+              <p className="text-gray-200 poppins-light text-md">
+                {skill.desc}
+              </p>
             </div>
-            
+
             {/* Tags - aligned at bottom with fixed position */}
             <div className="flex flex-wrap gap-2">
               {skill.tags.map((tag) => (

@@ -28,7 +28,7 @@ const INFO_CARDS = [
   {
     icon: Briefcase,
     title: "Experience",
-    subtitle: "Full Stack Dev At VisitingLink",
+    subtitle: "Full Stack Developer At VisitingLink",
     gradient: "from-pink-500/20",
     iconWrap: "bg-pink-400/10 group-hover:bg-pink-400/20",
     iconColor: "text-pink-400",

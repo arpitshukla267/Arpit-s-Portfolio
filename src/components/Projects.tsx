@@ -1,7 +1,7 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
-import { projects } from '../data/projects';
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Github } from "lucide-react";
+import { projects } from "../data/projects";
 
 const Projects: React.FC = () => {
   return (
@@ -13,7 +13,7 @@ const Projects: React.FC = () => {
             className="absolute bottom-[-2rem] md:bottom-[-2rem] w-[95%] mx-auto lg:w-full h-[2rem]"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%)',
+                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%)",
             }}
           />
           <div className="flex flex-col items-center text-center">
@@ -23,7 +23,7 @@ const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              style={{ fontFamily: 'Adieu-Regular, sans-serif' }}
+              style={{ fontFamily: "Adieu-Regular, sans-serif" }}
             >
               MY WORK
             </motion.span>
@@ -34,7 +34,7 @@ const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              style={{ fontFamily: 'Adieu-Regular, sans-serif' }}
+              style={{ fontFamily: "Adieu-Regular, sans-serif" }}
             >
               Featured Projects
             </motion.h2>
@@ -60,8 +60,9 @@ const Projects: React.FC = () => {
               className="relative h-80 lg:h-[25rem] rounded-2xl overflow-hidden shadow-lg group w-[90%] lg:w-[80%] mx-auto"
               style={{
                 backgroundImage: `url(${project.image})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
+                backgroundSize: "cover",
+                // Har project ke data se: "top" | "center" | "bottom" | "50% 20%" etc.
+                backgroundPosition: project.imagePosition ?? "center",
               }}
             >
               {/* Overlay */}

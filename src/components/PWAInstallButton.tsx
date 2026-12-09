@@ -1,20 +1,25 @@
-import { useEffect, useState } from 'react';
-import { Download } from 'lucide-react';
+import { useCallback, useEffect, useState } from "react";
+import { Download } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{
-    outcome: 'accepted' | 'dismissed';
+    outcome: "accepted" | "dismissed";
     platform: string;
   }>;
 }
 
 const isAppInstalled = () =>
-  window.matchMedia('(display-mode: standalone)').matches ||
+  window.matchMedia("(display-mode: standalone)").matches ||
   (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-const PWAInstallButton = () => {
-  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+/**
+ * Shared install logic. Used by the desktop button below and
+ * by the mobile hamburger menu item in Header.
+ */
+export const usePWAInstall = () => {
+  const [installPrompt, setInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
 
@@ -35,16 +40,19 @@ const PWAInstallButton = () => {
       setInstallPrompt(null);
     };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    window.addEventListener('appinstalled', handleAppInstalled);
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.removeEventListener('appinstalled', handleAppInstalled);
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt,
+      );
+      window.removeEventListener("appinstalled", handleAppInstalled);
     };
   }, []);
 
-  const handleInstall = async () => {
+  const install = useCallback(async () => {
     if (!installPrompt) {
       return;
     }
@@ -56,31 +64,60 @@ const PWAInstallButton = () => {
       const { outcome } = await installPrompt.userChoice;
       setInstallPrompt(null);
 
-      if (outcome === 'accepted') {
+      if (outcome === "accepted") {
         setIsInstalled(true);
       }
     } catch (error) {
-      console.error('Unable to open the app installation prompt:', error);
+      console.error("Unable to open the app installation prompt:", error);
       setInstallPrompt(null);
     } finally {
       setIsInstalling(false);
     }
-  };
+  }, [installPrompt]);
 
-  if (isInstalled || !installPrompt) {
+  return {
+    canInstall: !isInstalled && !!installPrompt,
+    isInstalling,
+    install,
+  };
+};
+
+/**
+ * Desktop install button (minimal, matches header tabs).
+ * Mobile uses the menu item rendered inside Header's hamburger menu.
+ */
+const PWAInstallButton = () => {
+  const { canInstall, isInstalling, install } = usePWAInstall();
+
+  if (!canInstall) {
     return null;
   }
 
   return (
     <button
       type="button"
-      onClick={handleInstall}
+      onClick={install}
       disabled={isInstalling}
-      className="inline-flex items-center gap-2 rounded-full border border-purple-400/50 bg-purple-500/10 px-3 py-2 text-sm text-purple-200 transition-colors hover:bg-purple-500/20 disabled:opacity-60"
       aria-label="Install app"
+      className="
+        relative overflow-hidden group
+        marcellus-sc-regular font-medium
+        px-5 py-0 bg-transparent
+        outline-none focus:outline-none focus:ring-0
+        disabled:opacity-60 disabled:pointer-events-none
+      "
     >
-      <Download size={16} aria-hidden="true" />
-      <span>Install App</span>
+      {/* default state (slides up on hover) */}
+      <span className="flex items-center justify-center gap-2 text-gray-300 transition-all duration-300 group-hover:-translate-y-16">
+        <Download size={14} aria-hidden="true" />
+        Install App
+      </span>
+
+      {/* hover state (slides in from bottom, gradient like nav tabs) */}
+      <span className="absolute left-0 top-full flex w-full items-center justify-center gap-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:top-0">
+        <Download size={14} aria-hidden="true" className="text-purple-400" />
+        Install App
+      </span>
     </button>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, User, Briefcase, Phone, Menu, X, ChevronRight } from 'lucide-react';
+import { Menu, X, ChevronRight } from 'lucide-react';
+import PWAInstallButton from './PWAInstallButton';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -54,7 +55,7 @@ const Header: React.FC = () => {
             : 'bg-transparent py-4'
         }`}
       >
-        <div className="container marcellus-regular mx-auto px-6 flex justify-between items-center">
+        <div className="container marcellus-regular mx-auto px-6 flex justify-between items-center gap-2">
             {/* Logo */}
           <a
             href="/"
@@ -96,6 +97,8 @@ const Header: React.FC = () => {
               </a>
             ))}
           </nav>
+
+          <PWAInstallButton />
 
           {/* Mobile Menu Toggle */}
           <button

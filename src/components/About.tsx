@@ -93,7 +93,7 @@ const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative max-w-[100%] overflow-hidden bg-black pt-20 pb-20 lg:overflow-visible"
+      className="relative max-w-[100%] overflow-x-clip bg-black pt-20 pb-20 lg:overflow-visible"
     >
       {/* Floating geometric shapes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

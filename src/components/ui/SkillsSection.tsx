@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React from "react";
 
 const skills = [
   {
@@ -43,60 +43,48 @@ const skills = [
       "Git/GitHub",
       "Vercel",
       "Render",
-      "Hostinger"
+      "Hostinger",
     ],
   },
 ];
 
 export default function SkillsSection() {
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(true);
-
   return (
-    <section className="relative min-h-[135vh] mt-[10rem] md:mt-[20rem] lg:min-h-[155vh] overflow-visible">
-      {/* Cooper Black-style font (Caprasimo) from Google Fonts */}
-    
-
+    <section className="relative min-h-[170vh] mt-[10rem] md:mt-[20rem] lg:min-h-[155vh] overflow-visible">
       {/* Sticky Heading */}
-      <div className="sticky top-1/2 lg:-translate-y-1/2 flex justify-center items-center z-10 text-center pointer-events-none">
-        <h2
-          className={`cooper-heading font-bold text-[12vw] lg:text-[10vw] leading-none transition-all duration-1000 ${
-            isVisible ? "opacity-80 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <span className="text-white">THINGS I AM <br/>GOOD AT</span>
+      <div className="sticky top-1/2 -translate-y-1/2 flex justify-center items-center z-10 text-center pointer-events-none">
+        <h2 className="cooper-heading font-bold text-[12vw] lg:text-[10vw] leading-none opacity-80">
+          <span className="text-white">
+            THINGS I AM <br />
+            GOOD AT
+          </span>
         </h2>
       </div>
 
-      {/* 🔥 Glowing Conic Gradient Behind Cards */}
+      {/* Glowing Conic Gradient Behind Cards */}
       <div className="absolute inset-0 -top-20 flex justify-center items-center -z-10">
         <div
           className="w-[60%] h-[60%] rounded-full blur-3xl opacity-40"
           style={{
             background: `conic-gradient(
               from 0deg at 50% 50%,
-              rgba(59,130,246,0.25) 0deg,   /* blue */
-              rgba(147,51,234,0.25) 120deg, /* purple */
-              rgba(236,72,153,0.25) 240deg, /* pink */
-              rgba(59,130,246,0.25) 360deg  /* back to blue */
+              rgba(59,130,246,0.25) 0deg,
+              rgba(147,51,234,0.25) 120deg,
+              rgba(236,72,153,0.25) 240deg,
+              rgba(59,130,246,0.25) 360deg
             )`,
           }}
-        ></div>
+        />
       </div>
 
       {/* Cards */}
-      <div
-        ref={sectionRef}
-        className={`relative mt-10 flex flex-col lg:flex-row gap-10 items-start justify-center transition-opacity duration-1000 ${
-          isVisible ? "opacity-100" : "opacity-0 translate-y-10"
-        }`}
-      >
+      <div className="relative mt-10 flex flex-col lg:flex-row gap-10 items-center lg:items-start justify-center">
         {skills.map((skill) => (
           <div
             key={skill.id}
-            className="bg-black/40 backdrop-blur-xl h-[22rem] flex flex-col p-6 rounded-3xl border border-white/10 w-80 lg:w-96 text-white relative z-20 hover:scale-105 duration-500 transition-transform shadow-xl"
+            className="bg-black/40 backdrop-blur-xl min-h-[22rem] flex flex-col p-6 rounded-3xl border border-white/10 w-80 lg:w-96 text-white relative z-20 hover:scale-105 duration-500 transition-transform shadow-xl"
           >
-            {/* Fixed height for number + title section to accommodate 2-line titles */}
+            {/* Number + title */}
             <div className="h-[5.5rem] mb-4">
               <h2 className="text-xl font-semibold poppins-medium mb-1">{`0${skill.id}`}</h2>
               <h3 className="text-2xl font-bold poppins-medium leading-tight">
@@ -104,14 +92,14 @@ export default function SkillsSection() {
               </h3>
             </div>
 
-            {/* Description - fixed height to ensure tags align */}
-            <div className="h-[6.5rem] mb-4 ">
+            {/* Description */}
+            <div className="h-[6.5rem] mb-4">
               <p className="text-gray-200 poppins-light text-md">
                 {skill.desc}
               </p>
             </div>
 
-            {/* Tags - aligned at bottom with fixed position */}
+            {/* Tags */}
             <div className="flex flex-wrap gap-2">
               {skill.tags.map((tag) => (
                 <span
